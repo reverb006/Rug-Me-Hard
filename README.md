@@ -1,7 +1,7 @@
 # Rug Me Hard
 
 [![Foundry](https://img.shields.io/badge/Built%20with-Foundry-FFDB1C.svg)](https://book.getfoundry.sh/)
-[![Challenges](https://img.shields.io/badge/Challenges-1%20%2F%2020%20Live-brightgreen.svg)](#challenges)
+[![Challenges](https://img.shields.io/badge/Challenges-2%20%2F%2020%20Live-brightgreen.svg)](#challenges)
 [![Category](https://img.shields.io/badge/Category-DeFi%20%2F%20Web3%20CTF-red.svg)](#what-youll-face)
 
 > **Drain the vaults. Break the invariants. Rug the protocol before someone else does.**
@@ -29,12 +29,12 @@ Challenges scale progressively in difficulty — from **Easy** warmups to **Hard
 
 ## Challenges
 
-> **1 of 20 challenges live!** More challenges are dropping regularly — star and watch this repo to stay updated as each level goes live.
+> **2 of 20 challenges live!** More challenges are dropping regularly — star and watch this repo to stay updated as each level goes live.
 
 | # | Challenge | Difficulty | Status |
 | - | --------- | ---------- | ------ |
 | 01 | [Tip Jar Drain](src/01-tip-jar-drain/README.md) | Easy | Live |
-| 02 | First In, Last Out | Easy | Coming Soon |
+| 02 | [First In, Last Out](src/02-first-in-last-out/README.md) | Easy | Live |
 | 03 | Paper Hands AMM | Easy | Coming Soon |
 | 04 | Shadow Signer | Easy | Coming Soon |
 | 05 | Fee-On-Transfer Frenzy | Easy | Coming Soon |

@@ -32,4 +32,4 @@ jobs:
         run: forge build --sizes
 
       - name: Run Forge initial-state tests
-        run: forge test --match-test test_assertInitialState -vvv
+        run: forge test --match-test test_initialState -vvv

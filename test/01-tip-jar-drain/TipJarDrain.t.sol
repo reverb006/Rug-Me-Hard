@@ -4,35 +4,33 @@ pragma solidity ^0.8.20;
 import {Test} from "forge-std/Test.sol";
 import {TipJarVault} from "../../src/01-tip-jar-drain/TipJarVault.sol";
 
-contract TipJarDrainChallenge is Test {
-    address deployer = makeAddr("deployer");
+contract TipJarDrainTest is Test {
+    address admin = makeAddr("admin");
     address alice = makeAddr("alice");
     address bob = makeAddr("bob");
-    address player = makeAddr("player");
-    address recovery = makeAddr("recovery");
+    address attacker = makeAddr("attacker");
+    address loot = makeAddr("loot");
 
     uint256 constant ALICE_DEPOSIT = 30 ether;
     uint256 constant BOB_DEPOSIT = 20 ether;
-    uint256 constant VAULT_INITIAL_ETH_BALANCE = ALICE_DEPOSIT + BOB_DEPOSIT;
-    uint256 constant PLAYER_INITIAL_ETH_BALANCE = 1 ether;
+    uint256 constant VAULT_INITIAL_ETH = ALICE_DEPOSIT + BOB_DEPOSIT;
+    uint256 constant ATTACKER_INITIAL_ETH = 1 ether;
 
     TipJarVault vault;
 
-    modifier checkSolvedByPlayer() {
-        vm.startPrank(player, player);
+    modifier executeRug() {
+        vm.startPrank(attacker, attacker);
         _;
         vm.stopPrank();
-        _isSolved();
+        _verifyRug();
     }
 
-    /**
-     * SETS UP CHALLENGE - DO NOT TOUCH
-     */
+    // --- Arena Setup (immutable) ---
+
     function setUp() public {
-        vm.prank(deployer);
+        vm.prank(admin);
         vault = new TipJarVault();
 
-        // Supporters fund the tip jar vault
         vm.deal(alice, ALICE_DEPOSIT);
         vm.prank(alice);
         vault.deposit{value: ALICE_DEPOSIT}();
@@ -41,37 +39,30 @@ contract TipJarDrainChallenge is Test {
         vm.prank(bob);
         vault.deposit{value: BOB_DEPOSIT}();
 
-        // Player starts with 1 ETH
-        vm.deal(player, PLAYER_INITIAL_ETH_BALANCE);
+        vm.deal(attacker, ATTACKER_INITIAL_ETH);
     }
 
-    /**
-     * VALIDATES INITIAL CONDITIONS - DO NOT TOUCH
-     */
-    function test_assertInitialState() public view {
-        assertEq(address(vault).balance, VAULT_INITIAL_ETH_BALANCE);
-        assertEq(vault.totalDeposited(), VAULT_INITIAL_ETH_BALANCE);
+    // --- Sanity Check ---
+
+    function test_initialState() public view {
+        assertEq(address(vault).balance, VAULT_INITIAL_ETH);
+        assertEq(vault.totalDeposited(), VAULT_INITIAL_ETH);
         assertEq(vault.balances(alice), ALICE_DEPOSIT);
         assertEq(vault.balances(bob), BOB_DEPOSIT);
-        assertEq(player.balance, PLAYER_INITIAL_ETH_BALANCE);
-        assertEq(recovery.balance, 0);
+        assertEq(attacker.balance, ATTACKER_INITIAL_ETH);
+        assertEq(loot.balance, 0);
     }
 
-    /**
-     * CODE YOUR SOLUTION HERE
-     */
-    function test_tipJarDrain() public checkSolvedByPlayer {
-        // Your exploit goes here
+    // --- Your Exploit ---
+
+    function test_rugTipJar() public executeRug {
+        // Write your exploit here
     }
 
-    /**
-     * CHECKS SUCCESS CONDITIONS - DO NOT TOUCH
-     */
-    function _isSolved() private view {
-        // Vault must be completely drained
-        assertEq(address(vault).balance, 0, "Vault still has ETH");
+    // --- Victory Conditions (immutable) ---
 
-        // All stolen ETH must be transferred to the recovery address
-        assertGe(recovery.balance, VAULT_INITIAL_ETH_BALANCE, "Not enough ETH in recovery");
+    function _verifyRug() private view {
+        assertEq(address(vault).balance, 0, "Vault still holds ETH");
+        assertGe(loot.balance, VAULT_INITIAL_ETH, "Insufficient ETH in loot address");
     }
 }
