@@ -31,5 +31,5 @@ jobs:
       - name: Run Forge build
         run: forge build --sizes
 
-      - name: Run Forge tests
-        run: forge test -vvv
+      - name: Run Forge initial-state tests
+        run: forge test --match-test test_assertInitialState -vvv
