@@ -19,5 +19,6 @@ docs/
 .env.*
 !.env.example
 
-# Private CTF roadmap (local only)
+# Private CTF roadmap & solutions (local only)
 challenge_roadmap.md
+solutions/
