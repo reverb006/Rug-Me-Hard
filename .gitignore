@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.tsbuildinfo
+src/data/challenges.generated.json

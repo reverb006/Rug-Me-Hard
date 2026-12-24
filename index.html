@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RUG ME HARD — Progressive Web3 &amp; DeFi Security Wargame</title>
+    <meta
+      name="description"
+      content="Drain the vaults. Break the invariants. A free, open-source progressive Foundry DeFi security CTF wargame modeled after real-world Web3 exploits."
+    />
+    <meta
+      name="keywords"
+      content="Web3 CTF, DeFi security wargame, Foundry CTF, Solidity security challenges, smart contract auditing, Ethereum hacking, Damn Vulnerable DeFi alternative, Mr Steal Yo Crypto, Rug Me Hard"
+    />
+    <meta name="author" content="reverb006" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#09090b" />
+
+    <link rel="canonical" href="https://reverb006.github.io/Rug-Me-Hard/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLMs.txt"
+      href="https://reverb006.github.io/Rug-Me-Hard/llms.txt"
+    />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rug Me Hard" />
+    <meta property="og:title" content="RUG ME HARD — Progressive Web3 &amp; DeFi Security Wargame" />
+    <meta
+      property="og:description"
+      content="Drain the vaults. Break the invariants. Free Foundry Solidity &amp; DeFi hacking challenges inspired by real-world exploits."
+    />
+    <meta property="og:url" content="https://reverb006.github.io/Rug-Me-Hard/" />
+    <meta property="og:image" content="https://reverb006.github.io/Rug-Me-Hard/og-image.png" />
+    <meta property="og:image:alt" content="Rug Me Hard — Foundry Web3 &amp; DeFi Security Wargame" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RUG ME HARD — Progressive Web3 &amp; DeFi Security Wargame" />
+    <meta
+      name="twitter:description"
+      content="Drain the vaults. Break the invariants. Free Foundry Solidity &amp; DeFi hacking challenges inspired by real-world exploits."
+    />
+    <meta name="twitter:image" content="https://reverb006.github.io/Rug-Me-Hard/og-image.png" />
+
+    <!-- Structured Data (JSON-LD) for Google, Bing & AI Search -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Rug Me Hard",
+            "url": "https://reverb006.github.io/Rug-Me-Hard/",
+            "description": "A free, open-source progressive Foundry Web3 and DeFi security CTF wargame modeled after real-world smart contract exploits.",
+            "author": {
+              "@type": "Person",
+              "name": "reverb006",
+              "url": "https://github.com/reverb006"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Rug Me Hard",
+            "description": "Progressive Foundry Web3 & DeFi security CTF wargame covering reentrancy, ERC-4626 vault inflation, flash loans, oracle manipulation, signature replay, and real-world post-mortem exploits.",
+            "codeRepository": "https://github.com/reverb006/Rug-Me-Hard",
+            "url": "https://reverb006.github.io/Rug-Me-Hard/",
+            "programmingLanguage": "Solidity",
+            "runtimePlatform": "Foundry",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "keywords": [
+              "Web3 CTF",
+              "DeFi security",
+              "Foundry",
+              "Solidity",
+              "smart contract auditing",
+              "Ethereum wargame"
+            ],
+            "author": {
+              "@type": "Person",
+              "name": "reverb006",
+              "url": "https://github.com/reverb006"
+            }
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('rug-me-hard-theme-v1') === 'light') {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='8' y1='56' x2='56' y2='8' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23b8893e'/%3E%3Cstop offset='55%25' stop-color='%23e2b96f'/%3E%3Cstop offset='100%25' stop-color='%23f5e4be'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M29.6 8L14 31.6L29.6 24.8V8Z' fill='%23fafafa'/%3E%3Cpath d='M34 10.4L49.6 33.4L34 26.8V10.4Z' fill='%23a1a1aa'/%3E%3Cpath d='M29.6 42L15.2 35.6L29.6 56V42Z' fill='%23d4d4d8' opacity='0.75'/%3E%3Cpath d='M34 43.4L48.4 37L34 57.4V43.4Z' fill='%2371717a' opacity='0.85'/%3E%3Cpath d='M11 45.5L53 18.5' stroke='url(%23g)' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="bg-[#fafafa] text-[#09090b] antialiased transition-colors duration-300 selection:bg-[#e2b96f]/25 selection:text-[#09090b] dark:bg-[#09090b] dark:text-[#fafafa] dark:selection:text-white">
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width: 720px; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif;">
+        <h1>RUG ME HARD — Progressive Web3 &amp; DeFi Security Wargame</h1>
+        <p>
+          Drain the vaults. Break the invariants. Rug Me Hard is a free, open-source Foundry Solidity &amp; DeFi
+          security CTF wargame inspired by Damn Vulnerable DeFi and Mr. Steal Yo Crypto.
+        </p>
+        <p>
+          Clone on GitHub:
+          <a href="https://github.com/reverb006/Rug-Me-Hard">https://github.com/reverb006/Rug-Me-Hard</a>
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
