@@ -22,3 +22,9 @@ docs/
 # Private CTF roadmap & solutions (local only)
 challenge_roadmap.md
 solutions/
+
+# Website build artifacts
+website/node_modules/
+website/dist/
+website/*.tsbuildinfo
+website/src/data/challenges.generated.json

@@ -15,12 +15,13 @@ You (`attacker`) start with only **1,000 PAPER** (worth 1,000 rUSDC) and **0 rUS
 
 ## Objective
 
-Drain **all 100,000 rUSDC** from `PaperHandsLend` and walk away with at least **90,000 rUSDC** in the `loot` address.
+You only have `1,000 PAPER` to your name, yet `PaperHandsLend` is sitting on `100,000 rUSDC` and blindly trusts `PaperSwapPool` for prices. Convince the lender your pocket change is worth a fortune, drain `PaperHandsLend` to zero, and escape to `loot` with at least `90,000 rUSDC`.
 
 ## Rules
 
 - Do **not** modify any contract in `src/03-paper-hands-amm/`.
 - Do **not** modify `setUp()`, `executeRug`, or `_verifyRug()` in `test/03-paper-hands-amm/PaperHandsAmm.t.sol`.
+- Play strictly as `attacker` — do **not** use Foundry cheatcodes (`vm.prank`, `vm.deal`, `vm.store`, etc.) to impersonate `admin` or mint tokens.
 - Write your exploit inside `test_rugPaperHandsAmm()` (helper contracts are allowed).
 
 ## Run

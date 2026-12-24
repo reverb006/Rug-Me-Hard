@@ -12,12 +12,13 @@ You (`attacker`) hold **50,001 rUSD** and spotted the fresh deployment before an
 
 ## Objective
 
-Make sure the institutional deposit is executed, leave `InstitutionalDepositor` with **0 vault shares**, drain `AlphaYieldVault`, and walk away with **both your initial capital and the institution's 50,000 rUSD** in the `loot` address (`>= 100,001 rUSD`).
+Suit-and-tie money is lined up to ape into `AlphaYieldVault`, and you beat them to the door. Let the institutional deposit go through, make sure their `50,000 rUSD` ends up in your pocket instead of theirs, leave the vault empty, and bounce to `loot` with the entire stack.
 
 ## Rules
 
 - Do **not** modify any contract in `src/02-first-in-last-out/`.
 - Do **not** modify `setUp()`, `executeRug`, or `_verifyRug()` in `test/02-first-in-last-out/FirstInLastOut.t.sol`.
+- Play strictly as `attacker` — do **not** use Foundry cheatcodes (`vm.prank`, `vm.deal`, `vm.store`, etc.) to impersonate `admin` or manipulate storage/balances.
 - Write your exploit inside `test_rugFirstInLastOut()` (helper contracts are allowed).
 
 ## Run

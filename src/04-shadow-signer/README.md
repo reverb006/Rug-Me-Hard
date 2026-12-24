@@ -12,13 +12,13 @@ You start with **0 ETH** and that one signed voucher.
 
 ## Objective
 
-Drain **all 40 ETH** across both `alphaVault` and `betaVault` and transfer the entire **40 ETH** to the `loot` address.
+The treasurer thought they only signed off on `10 ETH` — cute. Stretch that single voucher until both `alphaVault` and `betaVault` hit `0 ETH`, and move all `40 ETH` straight into `loot`.
 
 ## Rules
 
 - Do **not** modify `src/04-shadow-signer/ShadowVault.sol`.
 - Do **not** modify `setUp()`, `executeRug`, or `_verifyRug()` in `test/04-shadow-signer/ShadowSigner.t.sol`.
-- Do **not** access `treasurerPk` inside your exploit — you only have the public signed voucher (`voucherV`, `voucherR`, `voucherS`).
+- Play strictly as `attacker` — do **not** use Foundry cheatcodes (`vm.prank`, `vm.deal`, `vm.store`, `vm.sign`, etc.) to impersonate `admin`/`treasurer` or forge new signatures.
 - Write your exploit inside `test_rugShadowSigner()` (helper contracts are allowed).
 
 ## Run
