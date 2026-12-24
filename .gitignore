@@ -19,9 +19,11 @@ docs/
 .env.*
 !.env.example
 
-# Private CTF roadmap & solutions (local only)
+# Private CTF roadmap, solutions & local agent rules (local only)
 challenge_roadmap.md
 solutions/
+AGENTS.md
+.agents/
 
 # Website build artifacts
 website/node_modules/
