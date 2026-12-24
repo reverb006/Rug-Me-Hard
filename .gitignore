@@ -24,9 +24,3 @@ challenge_roadmap.md
 solutions/
 AGENTS.md
 .agents/
-
-# Website build artifacts
-website/node_modules/
-website/dist/
-website/*.tsbuildinfo
-website/src/data/challenges.generated.json
