@@ -9,7 +9,11 @@ const WEBSITE_ROOT = path.resolve(__dirname, '..');
 const REPO_ROOT = path.resolve(WEBSITE_ROOT, '..');
 const SRC_DIR = path.join(REPO_ROOT, 'src');
 const TEST_DIR = path.join(REPO_ROOT, 'test');
+const PUBLIC_DIR = path.join(WEBSITE_ROOT, 'public');
 const OUTPUT_FILE = path.join(WEBSITE_ROOT, 'src', 'data', 'challenges.generated.json');
+
+const SITE_URL = 'https://reverb006.github.io/Rug-Me-Hard/';
+const REPO_URL = 'https://github.com/reverb006/Rug-Me-Hard';
 
 const ACRONYMS = new Map([
   ['amm', 'AMM'],
@@ -104,6 +108,78 @@ function listSolFiles(dirPath) {
     .sort((a, b) => a.localeCompare(b));
 }
 
+function writeSeoArtifacts(manifest) {
+  fs.mkdirSync(PUBLIC_DIR, { recursive: true });
+  const today = new Date().toISOString().slice(0, 10);
+
+  // 1. robots.txt — welcome search engines & AI search crawlers
+  const robotsTxt = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    `Sitemap: ${SITE_URL}sitemap.xml`,
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt, 'utf8');
+
+  // 2. sitemap.xml — fresh lastmod on every build
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '  <url>',
+    `    <loc>${SITE_URL}</loc>`,
+    `    <lastmod>${today}</lastmod>`,
+    '    <changefreq>weekly</changefreq>',
+    '    <priority>1.0</priority>',
+    '  </url>',
+    '</urlset>',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+
+  // 3. llms.txt — structured AI-search & LLM index (zero spoilers)
+  const liveChallenges = manifest.challenges.filter((c) => c.status === 'live');
+  const upcomingCount = manifest.totalCount - liveChallenges.length;
+
+  const liveLines = liveChallenges.map(
+    (c) =>
+      `- [#${c.id} ${c.title}](${REPO_URL}/blob/main/src/${c.slug}/README.md) (${c.difficulty}): ${c.summary}`
+  );
+
+  const llmsTxt = [
+    '# Rug Me Hard',
+    '',
+    '> A free, open-source, progressive Foundry Web3 & DeFi security CTF wargame modeled after real-world smart contract exploits — in the spirit of Damn Vulnerable DeFi and Mr. Steal Yo Crypto.',
+    '',
+    '## Key Links',
+    '',
+    `- [Live Wargame Website](${SITE_URL})`,
+    `- [GitHub Repository](${REPO_URL})`,
+    '- [Creator Profile (@reverb006)](https://github.com/reverb006)',
+    '',
+    '## Overview',
+    '',
+    '- **Category:** Web3 Security CTF / DeFi Hacking Wargame / Smart Contract Auditing Practice',
+    '- **Stack:** Solidity, Foundry (`forge test`), local EVM execution (zero testnet faucets required)',
+    '- **Difficulty:** Progressive (Easy, Medium, Hard, Insane) covering real-world DeFi post-mortem patterns',
+    `- **Status:** ${manifest.liveCount} live challenges available now (${upcomingCount} additional challenges in active rollout)`,
+    '',
+    '## Quickstart',
+    '',
+    '```bash',
+    `git clone --recursive ${REPO_URL}.git`,
+    'cd Rug-Me-Hard',
+    'forge test --match-test test_initialState',
+    '```',
+    '',
+    '## Live Challenges',
+    '',
+    ...liveLines,
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf8');
+}
+
 function syncChallenges() {
   if (!fs.existsSync(SRC_DIR)) {
     throw new Error(`Expected src directory at ${SRC_DIR}`);
@@ -186,11 +262,12 @@ function syncChallenges() {
 
   fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  writeSeoArtifacts(manifest);
 
   console.log(
     `[sync-challenges] Synced ${manifest.totalCount} challenges (${manifest.liveCount} live, ${
       manifest.totalCount - manifest.liveCount
-    } coming-soon) -> ${path.relative(WEBSITE_ROOT, OUTPUT_FILE)}`
+    } coming-soon) + SEO artifacts (robots.txt, sitemap.xml, llms.txt)`
   );
 }
 

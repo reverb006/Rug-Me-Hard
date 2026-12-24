@@ -1,10 +1,13 @@
 # Rug Me Hard
 
+[![Website](https://img.shields.io/badge/Website-Live-e2b96f.svg)](https://reverb006.github.io/Rug-Me-Hard/)
 [![Foundry](https://img.shields.io/badge/Built%20with-Foundry-FFDB1C.svg)](https://book.getfoundry.sh/)
 [![Challenges](https://img.shields.io/badge/Challenges-4%20%2F%2020%20Live-brightgreen.svg)](#challenges)
 [![Category](https://img.shields.io/badge/Category-DeFi%20%2F%20Web3%20CTF-red.svg)](#what-youll-face)
 
 > **Drain the vaults. Break the invariants. Rug the protocol before someone else does.**
+>
+> **Browse challenges & briefings on the live site → [reverb006.github.io/Rug-Me-Hard](https://reverb006.github.io/Rug-Me-Hard/)**
 
 **Rug Me Hard** is a hands-on, progressive Web3 & DeFi security CTF built with [Foundry](https://book.getfoundry.sh/), inspired by legendary wargames like [Damn Vulnerable DeFi](https://www.damnvulnerabledefi.xyz/) and [Mr. Steal Yo Crypto](https://mrstealyocrypto.xyz/).
 

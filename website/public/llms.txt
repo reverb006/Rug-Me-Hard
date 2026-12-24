@@ -1,0 +1,31 @@
+# Rug Me Hard
+
+> A free, open-source, progressive Foundry Web3 & DeFi security CTF wargame modeled after real-world smart contract exploits — in the spirit of Damn Vulnerable DeFi and Mr. Steal Yo Crypto.
+
+## Key Links
+
+- [Live Wargame Website](https://reverb006.github.io/Rug-Me-Hard/)
+- [GitHub Repository](https://github.com/reverb006/Rug-Me-Hard)
+- [Creator Profile (@reverb006)](https://github.com/reverb006)
+
+## Overview
+
+- **Category:** Web3 Security CTF / DeFi Hacking Wargame / Smart Contract Auditing Practice
+- **Stack:** Solidity, Foundry (`forge test`), local EVM execution (zero testnet faucets required)
+- **Difficulty:** Progressive (Easy, Medium, Hard, Insane) covering real-world DeFi post-mortem patterns
+- **Status:** 4 live challenges available now (16 additional challenges in active rollout)
+
+## Quickstart
+
+```bash
+git clone --recursive https://github.com/reverb006/Rug-Me-Hard.git
+cd Rug-Me-Hard
+forge test --match-test test_initialState
+```
+
+## Live Challenges
+
+- [#01 Tip Jar Drain](https://github.com/reverb006/Rug-Me-Hard/blob/main/src/01-tip-jar-drain/README.md) (Easy): TipJarVault is an on-chain tipping vault where supporters deposit ETH to tip their favorite Web3 builders. To slow down bank runs, the team added a 5 ETH per-withdrawal cap and...
+- [#02 First In, Last Out](https://github.com/reverb006/Rug-Me-Hard/blob/main/src/02-first-in-last-out/README.md) (Easy): AlphaYieldVault just launched as a brand-new ERC-4626-style tokenized vault for RugUSD (rUSD). Right now, the vault is completely empty (0 shares, 0 assets).
+- [#03 Paper Hands AMM](https://github.com/reverb006/Rug-Me-Hard/blob/main/src/03-paper-hands-amm/README.md) (Easy): PaperHandsLend is a new money market letting holders lock PAPER tokens as collateral and borrow rUSDC up to 75% LTV. Rather than integrating an external price feed, the team dec...
+- [#04 Shadow Signer](https://github.com/reverb006/Rug-Me-Hard/blob/main/src/04-shadow-signer/README.md) (Easy): A DAO treasurer manages two separate ShadowVault treasuries — Alpha Treasury and Beta Treasury — each holding 20 ETH (40 ETH total). Both vaults allow gasless withdrawals via of...
