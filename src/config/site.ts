@@ -21,11 +21,26 @@ export const siteConfig = {
   // or force 'winter' / 'off' manually anytime.
   seasonal: 'auto' as 'auto' | 'winter' | 'off',
 
-  // Peer-to-peer EVM crypto support (Buy Me a Coffee modal) — zero platform fees.
+  // Peer-to-peer EVM crypto support (Buy Me a Coffee modal) — no wallet connect needed.
   support: {
     address: '0x03EE2caf3CF1FD6A9Ca5826d85Bc8d83e1287D23',
-    walletLabel: 'Rabby / EVM Wallet',
-    presetUsdAmounts: [1, 3, 5, 10, 20] as const,
+    walletLabel: 'EVM Wallet (Rabby)',
+    supportedChains: [
+      'Ethereum',
+      'Base',
+      'Arbitrum',
+      'Optimism',
+      'Polygon',
+      'BNB Chain',
+      'Avalanche',
+      'zkSync Era',
+      'Linea',
+      'Scroll',
+      'Blast',
+      'Gnosis',
+      'Mantle',
+      '+ All EVM Chains',
+    ] as const,
   },
 
   // Edit your creator profile & socials here — the website updates automatically on build.
