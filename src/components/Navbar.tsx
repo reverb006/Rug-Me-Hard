@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Github, Moon, Sun, Trophy } from 'lucide-react';
+import { Coffee, Github, Moon, Sun, Trophy } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import type { Theme } from '../hooks/useTheme';
 import { BrandMark } from './BrandMark';
@@ -13,6 +13,7 @@ interface NavbarProps {
   theme: Theme;
   onToggleTheme: () => void;
   onOpenLeaderboard: () => void;
+  onOpenSupport: () => void;
   isWinterSeason: boolean;
 }
 
@@ -24,6 +25,7 @@ export function Navbar({
   theme,
   onToggleTheme,
   onOpenLeaderboard,
+  onOpenSupport,
   isWinterSeason,
 }: NavbarProps) {
   const { scrollYProgress } = useScroll();
@@ -115,6 +117,19 @@ export function Navbar({
                   {playerCount}
                 </span>
               )}
+            </motion.button>
+
+            {/* Support / Buy Me a Coffee Trigger */}
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.94 }}
+              onClick={onOpenSupport}
+              aria-label="Support Rug Me Hard with crypto"
+              title="Buy me a coffee (Crypto)"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-black/[0.03] px-2.5 py-1.5 font-mono text-xs font-medium text-zinc-800 transition-all hover:border-[#a6772e]/50 hover:bg-[#e2b96f]/10 hover:text-zinc-950 md:px-3 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-[#e2b96f]/45 dark:hover:bg-[#e2b96f]/10 dark:hover:text-[#e2b96f]"
+            >
+              <Coffee className="h-3.5 w-3.5 text-[#a6772e] dark:text-[#e2b96f]" />
+              <span className="hidden md:inline">Support</span>
             </motion.button>
 
             {/* Animated Dark / Light Toggle */}

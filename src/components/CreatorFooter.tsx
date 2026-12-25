@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion';
-import { FolderGit2, Globe } from 'lucide-react';
+import { Coffee, FolderGit2, Globe } from 'lucide-react';
 import { siteConfig, type SocialIconName } from '../config/site';
+
+interface CreatorFooterProps {
+  onOpenSupport: () => void;
+}
 
 function SocialIcon({ name }: { name: SocialIconName }) {
   switch (name) {
@@ -35,7 +39,7 @@ function SocialIcon({ name }: { name: SocialIconName }) {
   }
 }
 
-export function CreatorFooter() {
+export function CreatorFooter({ onOpenSupport }: CreatorFooterProps) {
   return (
     <footer className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="flex flex-col items-center justify-between gap-4 border-t border-black/[0.07] pt-8 sm:flex-row dark:border-white/[0.07]">
@@ -55,7 +59,18 @@ export function CreatorFooter() {
           <span>Educational &amp; security research only.</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <motion.button
+            type="button"
+            onClick={onOpenSupport}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.95 }}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#a6772e]/35 bg-[#e2b96f]/12 px-3 font-mono text-xs font-semibold text-[#8a5d1c] transition-colors hover:border-[#a6772e]/65 hover:bg-[#e2b96f]/22 dark:border-[#e2b96f]/30 dark:bg-[#e2b96f]/10 dark:text-[#e2b96f] dark:hover:border-[#e2b96f]/55 dark:hover:bg-[#e2b96f]/18"
+          >
+            <Coffee className="h-3.5 w-3.5" />
+            <span>Buy me a coffee</span>
+          </motion.button>
+
           {siteConfig.socials.map((social) => (
             <motion.a
               key={social.label}

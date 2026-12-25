@@ -11,6 +11,7 @@ import { LeaderboardModal } from './components/LeaderboardModal';
 import { Navbar } from './components/Navbar';
 import { SeasonalDecor } from './components/SeasonalDecor';
 import { SeasonalSnow } from './components/SeasonalSnow';
+import { SupportModal } from './components/SupportModal';
 import { useSeasonal } from './hooks/useSeasonal';
 import { useSolvedChallenges } from './hooks/useSolvedChallenges';
 import { useTheme } from './hooks/useTheme';
@@ -25,6 +26,7 @@ export function App() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
   const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(null);
   const [leaderboardOpen, setLeaderboardOpen] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
   const { isSolved, toggleSolved, solvedCount } = useSolvedChallenges();
   const { theme, toggleTheme } = useTheme();
   const { isWinterSeason } = useSeasonal();
@@ -49,6 +51,7 @@ export function App() {
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenLeaderboard={() => setLeaderboardOpen(true)}
+          onOpenSupport={() => setSupportOpen(true)}
           isWinterSeason={isWinterSeason}
         />
 
@@ -66,7 +69,7 @@ export function App() {
           />
         </main>
 
-        <CreatorFooter />
+        <CreatorFooter onOpenSupport={() => setSupportOpen(true)} />
 
         <ChallengeModal
           challenge={selectedChallenge}
@@ -83,6 +86,8 @@ export function App() {
           recordsByChallenge={leaderboard.recordsByChallenge}
           challenges={manifest.challenges}
         />
+
+        <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} />
       </div>
     </MotionConfig>
   );
