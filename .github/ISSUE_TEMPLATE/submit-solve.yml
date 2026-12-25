@@ -27,6 +27,7 @@ body:
         - "04 - Shadow Signer (Easy)"
         - "05 - Fee-On-Transfer Frenzy (Easy)"
         - "06 - Double Dipper (Medium)"
+        - "07 - Ghost Liquidity (Medium)"
     validations:
       required: true
 
