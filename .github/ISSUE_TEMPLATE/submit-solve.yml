@@ -26,6 +26,7 @@ body:
         - "03 - Paper Hands AMM (Easy)"
         - "04 - Shadow Signer (Easy)"
         - "05 - Fee-On-Transfer Frenzy (Easy)"
+        - "06 - Double Dipper (Medium)"
     validations:
       required: true
 
