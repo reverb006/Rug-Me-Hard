@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import rawManifest from './data/challenges.generated.json';
+import rawLeaderboard from './data/leaderboard.json';
 import { AmbientBackground } from './components/AmbientBackground';
 import { ChallengeModal } from './components/ChallengeModal';
 import { ChallengesSection } from './components/ChallengesSection';
 import { CreatorFooter } from './components/CreatorFooter';
 import { Hero } from './components/Hero';
+import { LeaderboardModal } from './components/LeaderboardModal';
 import { Navbar } from './components/Navbar';
 import { SeasonalDecor } from './components/SeasonalDecor';
 import { SeasonalSnow } from './components/SeasonalSnow';
@@ -13,15 +15,24 @@ import { useSeasonal } from './hooks/useSeasonal';
 import { useSolvedChallenges } from './hooks/useSolvedChallenges';
 import { useTheme } from './hooks/useTheme';
 import type { Challenge, ChallengesManifest, FilterKey } from './types/challenge';
+import type { LeaderboardData } from './types/leaderboard';
+import { computeLeaderboard } from './utils/leaderboard';
 
 const manifest = rawManifest as ChallengesManifest;
+const leaderboardData = rawLeaderboard as LeaderboardData;
 
 export function App() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
   const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(null);
+  const [leaderboardOpen, setLeaderboardOpen] = useState(false);
   const { isSolved, toggleSolved, solvedCount } = useSolvedChallenges();
   const { theme, toggleTheme } = useTheme();
   const { isWinterSeason } = useSeasonal();
+
+  const leaderboard = useMemo(
+    () => computeLeaderboard(leaderboardData, manifest.challenges),
+    [],
+  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -34,8 +45,10 @@ export function App() {
           liveCount={manifest.liveCount}
           totalCount={manifest.totalCount}
           solvedCount={solvedCount}
+          playerCount={leaderboard.totalSolvers}
           theme={theme}
           onToggleTheme={toggleTheme}
+          onOpenLeaderboard={() => setLeaderboardOpen(true)}
           isWinterSeason={isWinterSeason}
         />
 
@@ -58,8 +71,17 @@ export function App() {
         <ChallengeModal
           challenge={selectedChallenge}
           solved={selectedChallenge ? isSolved(selectedChallenge.id) : false}
+          record={selectedChallenge ? leaderboard.recordsByChallenge[selectedChallenge.id] : undefined}
           onToggleSolved={toggleSolved}
           onClose={() => setSelectedChallenge(null)}
+        />
+
+        <LeaderboardModal
+          open={leaderboardOpen}
+          onClose={() => setLeaderboardOpen(false)}
+          standings={leaderboard.standings}
+          recordsByChallenge={leaderboard.recordsByChallenge}
+          challenges={manifest.challenges}
         />
       </div>
     </MotionConfig>

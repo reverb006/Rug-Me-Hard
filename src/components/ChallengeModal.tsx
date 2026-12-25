@@ -6,18 +6,23 @@ import {
   Copy,
   ExternalLink,
   FileCode2,
+  Flame,
   FlaskConical,
   FolderOpen,
   Terminal,
   X,
+  Zap,
 } from 'lucide-react';
 import { getGithubFileUrl, getGithubTreeUrl } from '../config/site';
 import type { Challenge } from '../types/challenge';
+import type { ChallengeRecord } from '../types/leaderboard';
 import { renderInlineMarkdown, renderMarkdownBlock } from '../utils/format';
+import { getSubmitSolveUrl } from '../utils/leaderboard';
 
 interface ChallengeModalProps {
   challenge: Challenge | null;
   solved: boolean;
+  record?: ChallengeRecord;
   onToggleSolved: (id: string) => void;
   onClose: () => void;
 }
@@ -25,6 +30,7 @@ interface ChallengeModalProps {
 export function ChallengeModal({
   challenge,
   solved,
+  record,
   onToggleSolved,
   onClose,
 }: ChallengeModalProps) {
@@ -127,6 +133,90 @@ export function ChallengeModal({
 
             {/* Body */}
             <div className="flex-1 space-y-7 overflow-y-auto px-6 py-6 sm:px-10 sm:py-8">
+              {/* Challenge Records Strip (First Blood & Gas King) */}
+              {challenge.status === 'live' && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-black/[0.025] px-4 py-3 font-mono text-xs sm:px-5 dark:border-white/[0.08] dark:bg-white/[0.025]">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <div className="flex items-center gap-2">
+                      <Flame className="h-3.5 w-3.5 text-rose-500 dark:text-rose-400" />
+                      <span className="text-zinc-500">First Blood:</span>
+                      {record?.firstBlood ? (
+                        <a
+                          href={`https://github.com/${record.firstBlood.github}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-semibold text-zinc-900 hover:text-[#9a6b24] dark:text-zinc-100 dark:hover:text-[#e2b96f]"
+                        >
+                          @{record.firstBlood.github}
+                        </a>
+                      ) : (
+                        <>
+                          <span className="text-zinc-500 dark:text-zinc-400">Unclaimed</span>
+                          <a
+                            href={getSubmitSolveUrl(challenge, 'first-blood')}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-semibold text-[#9a6b24] hover:underline dark:text-[#e2b96f]"
+                          >
+                            Claim →
+                          </a>
+                        </>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <Zap className="h-3.5 w-3.5 text-[#a6772e] dark:text-[#e2b96f]" />
+                      <span className="text-zinc-500">Gas King:</span>
+                      {record?.gasKing ? (
+                        <>
+                          <a
+                            href={`https://github.com/${record.gasKing.github}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-semibold text-zinc-900 hover:text-[#9a6b24] dark:text-zinc-100 dark:hover:text-[#e2b96f]"
+                          >
+                            @{record.gasKing.github}
+                          </a>
+                          <span className="text-zinc-500">
+                            · {record.gasKing.gas.toLocaleString()} gas
+                          </span>
+                          <a
+                            href={getSubmitSolveUrl(challenge, 'gas-king')}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-semibold text-[#9a6b24] hover:underline dark:text-[#e2b96f]"
+                          >
+                            Beat →
+                          </a>
+                        </>
+                      ) : (
+                        <>
+                          <span className="text-zinc-500 dark:text-zinc-400">Unclaimed</span>
+                          <a
+                            href={getSubmitSolveUrl(challenge, 'gas-king')}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-semibold text-[#9a6b24] hover:underline dark:text-[#e2b96f]"
+                          >
+                            Set Record →
+                          </a>
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  <a
+                    href={getSubmitSolveUrl(challenge, 'solve')}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#a6772e]/35 bg-[#e2b96f]/12 px-2.5 py-1 text-[11px] font-semibold text-[#8a5d1c] transition-all hover:border-[#a6772e]/65 hover:bg-[#e2b96f]/22 dark:border-[#e2b96f]/30 dark:bg-[#e2b96f]/10 dark:text-[#e2b96f] dark:hover:border-[#e2b96f]/55 dark:hover:bg-[#e2b96f]/18"
+                  >
+                    <span>Submit Run</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              )}
+
               {/* Scenario */}
               <div>
                 <h3 className="mb-2.5 font-mono text-xs font-semibold tracking-widest text-zinc-500 uppercase">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Github, Moon, Sun } from 'lucide-react';
+import { Github, Moon, Sun, Trophy } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import type { Theme } from '../hooks/useTheme';
 import { BrandMark } from './BrandMark';
@@ -9,8 +9,10 @@ interface NavbarProps {
   liveCount: number;
   totalCount: number;
   solvedCount: number;
+  playerCount: number;
   theme: Theme;
   onToggleTheme: () => void;
+  onOpenLeaderboard: () => void;
   isWinterSeason: boolean;
 }
 
@@ -18,8 +20,10 @@ export function Navbar({
   liveCount,
   totalCount,
   solvedCount,
+  playerCount,
   theme,
   onToggleTheme,
+  onOpenLeaderboard,
   isWinterSeason,
 }: NavbarProps) {
   const { scrollYProgress } = useScroll();
@@ -94,6 +98,24 @@ export function Navbar({
                 </>
               )}
             </div>
+
+            {/* Leaderboard Trigger */}
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.94 }}
+              onClick={onOpenLeaderboard}
+              aria-label="Open Hall of Ruggers leaderboard"
+              title="Hall of Ruggers Leaderboard"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-black/[0.03] px-2.5 py-1.5 font-mono text-xs font-medium text-zinc-800 transition-all hover:border-[#a6772e]/50 hover:bg-[#e2b96f]/10 hover:text-zinc-950 sm:px-3 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-[#e2b96f]/45 dark:hover:bg-[#e2b96f]/10 dark:hover:text-[#e2b96f]"
+            >
+              <Trophy className="h-3.5 w-3.5 text-[#a6772e] dark:text-[#e2b96f]" />
+              <span className="hidden sm:inline">Leaderboard</span>
+              {playerCount > 0 && (
+                <span className="hidden rounded bg-black/[0.06] px-1 py-0.2 text-[10px] text-zinc-600 md:inline dark:bg-white/[0.08] dark:text-zinc-300">
+                  {playerCount}
+                </span>
+              )}
+            </motion.button>
 
             {/* Animated Dark / Light Toggle */}
             <motion.button
