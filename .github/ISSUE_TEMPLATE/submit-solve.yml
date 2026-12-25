@@ -1,0 +1,78 @@
+name: Submit Solve / Claim Crown
+description: Submit a verified Foundry exploit to join the Hall of Ruggers, claim First Blood, or take the Gas King crown.
+title: "[SOLVE] "
+labels: ["leaderboard"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Hall of Ruggers — Verified Submission
+        Thanks for playing **Rug Me Hard**! Submissions are verified against the official unmodified `main` branch contracts and test assertions.
+
+        **Rules:**
+        - Do **not** modify any protocol contract in `src/`, test setup (`setUp()`), or `_verifyRug()` assertions.
+        - Act strictly from the `attacker` account inside `executeRug()` (and any helper exploit contracts you deploy).
+        - Run `forge test --match-path test/<challenge>/<Challenge>.t.sol -vv` and record the exact gas printed for `test_rug<Name>()`.
+        - Host your exploit in your own public solutions repository or an unlisted GitHub Gist so `main` stays spoiler-free.
+
+  - type: dropdown
+    id: challenge
+    attributes:
+      label: Challenge
+      description: Select the challenge you solved.
+      options:
+        - "01 - Tip Jar Drain (Easy)"
+        - "02 - First In, Last Out (Easy)"
+        - "03 - Paper Hands AMM (Easy)"
+        - "04 - Shadow Signer (Easy)"
+        - "05 - Fee-On-Transfer Frenzy (Easy)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: claim
+    attributes:
+      label: Claim Type
+      description: What are you submitting this run for?
+      options:
+        - "Standard Solve (Leaderboard Points)"
+        - "First Blood"
+        - "Gas King (Lowest Gas)"
+    validations:
+      required: true
+
+  - type: input
+    id: gas
+    attributes:
+      label: Reported Gas (from forge test)
+      description: Exact gas printed by Foundry for `test_rug<Name>()` (numbers only, e.g. `84210`).
+      placeholder: "84210"
+    validations:
+      required: true
+
+  - type: input
+    id: proof_url
+    attributes:
+      label: Exploit Proof Link
+      description: Link to your GitHub solutions repository, commit, or unlisted GitHub Gist containing your `executeRug()` and any helper exploit contracts.
+      placeholder: "https://github.com/your-handle/rug-me-hard-solutions"
+    validations:
+      required: true
+
+  - type: input
+    id: x_handle
+    attributes:
+      label: X / Twitter Handle (Optional)
+      description: Include your handle (without @) if you'd like a shoutout when verified.
+      placeholder: "yourhandle"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Fair-Play Attestation
+      description: Confirm your exploit follows all Rug Me Hard challenge rules.
+      options:
+        - label: I did not modify any `src/` contract, test setup, or `_verifyRug()` assertion, and executed strictly from `attacker`.
+          required: true
