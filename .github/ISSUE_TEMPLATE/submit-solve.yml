@@ -28,6 +28,7 @@ body:
         - "05 - Fee-On-Transfer Frenzy (Easy)"
         - "06 - Double Dipper (Medium)"
         - "07 - Ghost Liquidity (Medium)"
+        - "08 - Flash Coup (Medium)"
     validations:
       required: true
 

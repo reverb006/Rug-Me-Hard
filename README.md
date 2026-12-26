@@ -2,7 +2,7 @@
 
 [![Website](https://img.shields.io/badge/Website-Live-e2b96f.svg)](https://reverb006.github.io/Rug-Me-Hard/)
 [![Foundry](https://img.shields.io/badge/Built%20with-Foundry-FFDB1C.svg)](https://book.getfoundry.sh/)
-[![Challenges](https://img.shields.io/badge/Challenges-7%20%2F%2020%20Live-brightgreen.svg)](#challenges)
+[![Challenges](https://img.shields.io/badge/Challenges-8%20%2F%2020%20Live-brightgreen.svg)](#challenges)
 [![Category](https://img.shields.io/badge/Category-DeFi%20%2F%20Web3%20CTF-red.svg)](#what-youll-face)
 
 > **Drain the vaults. Break the invariants. Rug the protocol before someone else does.**
@@ -32,7 +32,7 @@ Challenges scale progressively in difficulty — from **Easy** warmups to **Hard
 
 ## Challenges
 
-> **7 of 20 challenges live!** Tier 1 is complete and Tier 2 (Medium) is underway — star and watch this repo to stay updated as each level goes live.
+> **8 of 20 challenges live!** Tier 1 is complete and Tier 2 (Medium) is underway — star and watch this repo to stay updated as each level goes live.
 
 | # | Challenge | Difficulty | Status |
 | - | --------- | ---------- | ------ |
@@ -43,8 +43,9 @@ Challenges scale progressively in difficulty — from **Easy** warmups to **Hard
 | 05 | [Fee-On-Transfer Frenzy](src/05-fee-on-transfer-frenzy/README.md) | Easy | Live |
 | 06 | [Double Dipper](src/06-double-dipper/README.md) | Medium | Live |
 | 07 | [Ghost Liquidity](src/07-ghost-liquidity/README.md) | Medium | Live |
-| 08 | Flash Coup | Medium | Coming Soon |
-| 09–20 | *12 more challenges* | Medium → Insane | Coming Soon |
+| 08 | [Flash Coup](src/08-flash-coup/README.md) | Medium | Live |
+| 09 | Proxy Poltergeist | Medium | Coming Soon |
+| 10–20 | *11 more challenges* | Medium → Insane | Coming Soon |
 
 ---
 
