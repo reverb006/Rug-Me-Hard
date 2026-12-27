@@ -29,6 +29,7 @@ body:
         - "06 - Double Dipper (Medium)"
         - "07 - Ghost Liquidity (Medium)"
         - "08 - Flash Coup (Medium)"
+        - "09 - Proxy Poltergeist (Medium)"
     validations:
       required: true
 
