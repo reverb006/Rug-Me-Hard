@@ -31,6 +31,7 @@ body:
         - "08 - Flash Coup (Medium)"
         - "09 - Proxy Poltergeist (Medium)"
         - "10 - Slippage Snatch (Medium)"
+        - "11 - Bad Debt Buffet (Hard)"
     validations:
       required: true
 
