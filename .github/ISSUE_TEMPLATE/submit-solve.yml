@@ -32,6 +32,7 @@ body:
         - "09 - Proxy Poltergeist (Medium)"
         - "10 - Slippage Snatch (Medium)"
         - "11 - Bad Debt Buffet (Hard)"
+        - "12 - Stale Feed Syndicate (Hard)"
     validations:
       required: true
 
