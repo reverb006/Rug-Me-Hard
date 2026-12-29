@@ -40,6 +40,7 @@ body:
         - "17 - Bridge Burner (Insane)"
         - "18 - Curveball Compiler (Insane)"
         - "19 - Stablecoin Death Spiral (Insane)"
+        - "20 - The Grand Rug (Insane)"
     validations:
       required: true
 

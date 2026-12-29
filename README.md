@@ -2,7 +2,7 @@
 
 [![Website](https://img.shields.io/badge/Website-Live-e2b96f.svg)](https://reverb006.github.io/Rug-Me-Hard/)
 [![Foundry](https://img.shields.io/badge/Built%20with-Foundry-FFDB1C.svg)](https://book.getfoundry.sh/)
-[![Challenges](https://img.shields.io/badge/Challenges-19%20%2F%2020%20Live-brightgreen.svg)](#challenges)
+[![Challenges](https://img.shields.io/badge/Challenges-20%20%2F%2020%20Live-brightgreen.svg)](#challenges)
 [![Category](https://img.shields.io/badge/Category-DeFi%20%2F%20Web3%20CTF-red.svg)](#what-youll-face)
 
 > **Drain the vaults. Break the invariants. Rug the protocol before someone else does.**
@@ -32,7 +32,7 @@ Challenges scale progressively in difficulty — from **Easy** warmups to **Hard
 
 ## Challenges
 
-> **19 of 20 challenges live!** Only the **Phase I Final Boss (`#20 The Grand Rug`)** remains! Star and watch this repo to catch the finale live.
+> **All 20 of 20 Phase I challenges are live!** Complete the full progressive track from **Easy** warmups (`01–05`) through **Medium** (`06–10`), **Hard** (`11–15`), and **Insane** post-mortem bosses (`16–20`), culminating in **The Grand Rug**. Star and watch this repo for upcoming Phase II challenges!
 
 | # | Challenge | Difficulty | Status |
 | - | --------- | ---------- | ------ |
@@ -55,7 +55,7 @@ Challenges scale progressively in difficulty — from **Easy** warmups to **Hard
 | 17 | [Bridge Burner](src/17-bridge-burner/README.md) | Insane | Live |
 | 18 | [Curveball Compiler](src/18-curveball-compiler/README.md) | Insane | Live |
 | 19 | [Stablecoin Death Spiral](src/19-stablecoin-death-spiral/README.md) | Insane | Live |
-| 20 | The Grand Rug | Insane | Coming Soon |
+| 20 | [The Grand Rug](src/20-the-grand-rug/README.md) | Insane | Live |
 
 ---
 
