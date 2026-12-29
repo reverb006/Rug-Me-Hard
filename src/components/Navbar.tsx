@@ -100,7 +100,6 @@ export function Navbar({
               activePhaseId={activePhaseId}
               liveCountByPhase={liveCountByPhase}
               onSelectPhase={onSelectPhase}
-              variant="navbar"
               align="left"
             />
           </div>

@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Lock } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import type { Challenge, FilterKey, PhaseInfo } from '../types/challenge';
 import { ChallengeCard } from './ChallengeCard';
 import { PhaseComingSoon } from './PhaseComingSoon';
-import { PhaseSelector } from './PhaseSelector';
 
 interface ChallengesSectionProps {
   challenges: Challenge[];
@@ -91,54 +90,74 @@ export function ChallengesSection({
       id="challenges"
       className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-4 pb-20 sm:px-6"
     >
-      {/* Active Phase Header Strip */}
+      {/* Open, minimal editorial Phase title (outside any button) + sleek Roman quick-switcher */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, delay: 0.24 }}
-        className="glass-panel mb-6 flex flex-col justify-between gap-4 rounded-2xl px-4 py-4 sm:flex-row sm:items-center sm:px-5"
+        className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
       >
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#a6772e] uppercase dark:text-[#e2b96f]">
+          <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] uppercase">
+            <span className="font-semibold text-[#a6772e] dark:text-[#e2b96f]">
               Phase {activePhase.roman}
             </span>
-            <span className="text-zinc-300 dark:text-zinc-700">·</span>
-            <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-              Levels #{activePhase.rangeLabel}
-            </span>
-
+            <span className="text-zinc-300 dark:text-zinc-700">/</span>
+            <span className="text-zinc-500 dark:text-zinc-400">#{activePhase.rangeLabel}</span>
+            <span className="text-zinc-300 dark:text-zinc-700">/</span>
             {phaseLiveCount > 0 ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-                {phaseLiveCount} / 20 Live
+              <span className="text-emerald-700 dark:text-emerald-400">
+                {phaseLiveCount} Live
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#a6772e]/30 bg-[#e2b96f]/12 px-2 py-0.5 font-mono text-[10px] font-medium text-[#8a5f1d] dark:border-[#e2b96f]/30 dark:bg-[#e2b96f]/10 dark:text-[#e2b96f]">
-                <Lock className="h-2.5 w-2.5" />
-                Coming Soon
-              </span>
+              <span className="text-zinc-400 dark:text-zinc-500">Coming Soon</span>
             )}
           </div>
 
-          <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-            <h2 className="font-display text-lg font-bold tracking-tight text-zinc-950 sm:text-xl dark:text-white">
-              {activePhase.codename}
-            </h2>
-            <p className="text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
-              {activePhase.tagline}
-            </p>
-          </div>
+          <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.025em] text-zinc-950 sm:text-3xl dark:text-white">
+            {activePhase.codename}
+          </h2>
+          <p className="mt-0.5 text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
+            {activePhase.tagline}
+          </p>
         </div>
 
-        <div className="flex shrink-0 items-center justify-end">
-          <PhaseSelector
-            activePhaseId={activePhaseId}
-            liveCountByPhase={liveCountByPhase}
-            onSelectPhase={handlePhaseSwitch}
-            variant="inline"
-            align="right"
-          />
+        {/* Minimal Roman numeral phase switcher */}
+        <div
+          role="tablist"
+          aria-label="Phases"
+          className="inline-flex w-fit items-center gap-0.5 self-start rounded-xl border border-black/[0.08] bg-black/[0.025] p-1 sm:self-auto dark:border-white/[0.08] dark:bg-white/[0.03]"
+        >
+          {siteConfig.phases.map((phase) => {
+            const active = phase.id === activePhaseId;
+            const isLive = (liveCountByPhase[phase.id] ?? 0) > 0;
+            return (
+              <button
+                key={phase.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                title={`Phase ${phase.roman} — ${phase.codename}${isLive ? '' : ' (Coming Soon)'}`}
+                onClick={() => handlePhaseSwitch(phase.id)}
+                className={`relative rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+                  active
+                    ? 'text-[#8a5f1d] dark:text-[#e2b96f]'
+                    : isLive
+                      ? 'text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white'
+                      : 'text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="activePhaseTab"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-lg border border-[#a6772e]/30 bg-white shadow-xs dark:border-[#e2b96f]/30 dark:bg-white/[0.08] dark:shadow-none"
+                  />
+                )}
+                <span className="relative z-10">{phase.roman}</span>
+              </button>
+            );
+          })}
         </div>
       </motion.div>
 
