@@ -11,8 +11,8 @@ contract InfiniteLend {
     uint256 public constant BPS = 10_000;
     uint256 public constant COLLATERAL_FACTOR = 9_600; // 96%
     uint256 public constant BORROW_FACTOR = 9_800; // 98%
-    uint256 public constant MAX_DISCOUNT = 0.2e18; // 20%
-    uint256 public constant TARGET_HEALTH = 1.25e18; // 1.25x
+    uint256 public constant MAX_DISCOUNT = 2e17; // 20%
+    uint256 public constant TARGET_HEALTH = 125e16; // 1.25x
 
     MintToken public immutable token;
 
@@ -32,11 +32,7 @@ contract InfiniteLend {
     event Repaid(address indexed account, uint256 amount);
     event DonatedToReserves(address indexed account, uint256 shares);
     event Liquidated(
-        address indexed liquidator,
-        address indexed violator,
-        uint256 repayAmount,
-        uint256 seizeShares,
-        uint256 discount
+        address indexed liquidator, address indexed violator, uint256 repaid, uint256 seized, uint256 discount
     );
 
     error ZeroAmount();
