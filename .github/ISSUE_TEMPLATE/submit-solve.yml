@@ -33,6 +33,7 @@ body:
         - "10 - Slippage Snatch (Medium)"
         - "11 - Bad Debt Buffet (Hard)"
         - "12 - Stale Feed Syndicate (Hard)"
+        - "13 - Callback Hijack (Hard)"
     validations:
       required: true
 

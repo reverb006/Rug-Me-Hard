@@ -2,7 +2,7 @@
 
 [![Website](https://img.shields.io/badge/Website-Live-e2b96f.svg)](https://reverb006.github.io/Rug-Me-Hard/)
 [![Foundry](https://img.shields.io/badge/Built%20with-Foundry-FFDB1C.svg)](https://book.getfoundry.sh/)
-[![Challenges](https://img.shields.io/badge/Challenges-12%20%2F%2020%20Live-brightgreen.svg)](#challenges)
+[![Challenges](https://img.shields.io/badge/Challenges-13%20%2F%2020%20Live-brightgreen.svg)](#challenges)
 [![Category](https://img.shields.io/badge/Category-DeFi%20%2F%20Web3%20CTF-red.svg)](#what-youll-face)
 
 > **Drain the vaults. Break the invariants. Rug the protocol before someone else does.**
@@ -32,7 +32,7 @@ Challenges scale progressively in difficulty — from **Easy** warmups to **Hard
 
 ## Challenges
 
-> **12 of 20 challenges live!** Tier 1 (Easy) and Tier 2 (Medium) are complete, and **Tier 3 (Hard)** is underway. Star and watch this repo to stay updated as each level goes live.
+> **13 of 20 challenges live!** Tier 1 (Easy) and Tier 2 (Medium) are complete, and **Tier 3 (Hard)** is underway. Star and watch this repo to stay updated as each level goes live.
 
 | # | Challenge | Difficulty | Status |
 | - | --------- | ---------- | ------ |
@@ -48,8 +48,9 @@ Challenges scale progressively in difficulty — from **Easy** warmups to **Hard
 | 10 | [Slippage Snatch](src/10-slippage-snatch/README.md) | Medium | Live |
 | 11 | [Bad Debt Buffet](src/11-bad-debt-buffet/README.md) | Hard | Live |
 | 12 | [Stale Feed Syndicate](src/12-stale-feed-syndicate/README.md) | Hard | Live |
-| 13 | Callback Hijack | Hard | Coming Soon |
-| 14–20 | *7 more challenges* | Hard → Insane | Coming Soon |
+| 13 | [Callback Hijack](src/13-callback-hijack/README.md) | Hard | Live |
+| 14 | Merkle Mirage | Hard | Coming Soon |
+| 15–20 | *6 more challenges* | Hard → Insane | Coming Soon |
 
 ---
 
