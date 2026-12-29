@@ -38,6 +38,7 @@ body:
         - "15 - Sandwich Factory (Hard)"
         - "16 - Infinite Mint Machine (Insane)"
         - "17 - Bridge Burner (Insane)"
+        - "18 - Curveball Compiler (Insane)"
     validations:
       required: true
 
