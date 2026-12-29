@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, Lock } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import type { Challenge, FilterKey, PhaseInfo } from '../types/challenge';
 import { ChallengeCard } from './ChallengeCard';
@@ -231,14 +231,9 @@ export function ChallengesSection({
               </div>
 
               {isPreviewOnlyPhase ? (
-                <button
-                  type="button"
-                  onClick={() => handlePhaseSwitch(1)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#a6772e]/30 bg-[#e2b96f]/[0.08] px-3 py-1.5 font-mono text-xs font-medium text-[#8a5f1d] transition-colors hover:border-[#a6772e]/55 hover:bg-[#e2b96f]/15 dark:border-[#e2b96f]/30 dark:bg-[#e2b96f]/[0.08] dark:text-[#e2b96f] dark:hover:border-[#e2b96f]/55 dark:hover:bg-[#e2b96f]/15"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  <span>Play Phase I ({liveCountByPhase[1] ?? 0} Live)</span>
-                </button>
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.07] px-3 py-1.5 font-mono text-xs text-zinc-400 dark:border-white/[0.07] dark:text-zinc-500">
+                  0 / {phaseChallenges.length} live
+                </span>
               ) : (
                 <button
                   type="button"
@@ -261,29 +256,67 @@ export function ChallengesSection({
               )}
             </div>
 
-            {/* Challenges Grid (+ Sticky Architectural COMING SOON Watermark for upcoming named phases) */}
+            {/* Challenges Grid (+ Frosted Blur Veil & Clean Coming Soon Card for upcoming named phases) */}
             <div className="relative">
               {isPreviewOnlyPhase && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-20 flex justify-center overflow-x-clip select-none"
-                >
-                  <div className="sticky top-[36vh] flex h-fit flex-col items-center justify-center py-8 text-center">
-                    <span className="font-display text-5xl font-black tracking-[0.22em] text-[#8a5f1d]/[0.16] uppercase -rotate-12 sm:text-7xl md:text-8xl lg:text-9xl dark:text-[#e2b96f]/[0.14]">
-                      COMING SOON
-                    </span>
-                    <div className="-mt-3 inline-flex items-center gap-2 rounded-full border border-[#a6772e]/35 bg-[#fafafa]/85 px-4 py-1.5 font-mono text-[11px] font-semibold tracking-[0.2em] text-[#8a5f1d] uppercase shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-md -rotate-12 sm:-mt-5 dark:border-[#e2b96f]/35 dark:bg-[#09090b]/82 dark:text-[#e2b96f] dark:shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
-                      <Lock className="h-3 w-3" />
-                      <span>Phase {activePhase.roman} · In Development</span>
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-10 rounded-2xl bg-gradient-to-b from-[#fafafa]/20 via-[#fafafa]/45 to-[#fafafa]/85 dark:from-[#09090b]/25 dark:via-[#09090b]/50 dark:to-[#09090b]/90"
+                  />
+
+                  <div className="pointer-events-none absolute inset-0 z-20 flex justify-center px-4">
+                    <div className="glass-panel-strong border-beam border-beam-always pointer-events-auto sticky top-[30vh] my-10 h-fit w-full max-w-md rounded-2xl px-7 py-7 text-center shadow-[0_24px_72px_rgba(0,0,0,0.16)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.75)]">
+                      <div className="inline-flex items-center gap-2 rounded-full border border-[#a6772e]/30 bg-[#e2b96f]/10 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8a5f1d] uppercase dark:border-[#e2b96f]/30 dark:bg-[#e2b96f]/10 dark:text-[#e2b96f]">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#a6772e] opacity-75 dark:bg-[#e2b96f]" />
+                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#a6772e] dark:bg-[#e2b96f]" />
+                        </span>
+                        Phase {activePhase.roman} · In Development
+                      </div>
+
+                      <h3 className="text-gradient-gold-sheen mt-4 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+                        Coming Soon
+                      </h3>
+
+                      <p className="mt-2.5 text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400">
+                        {phaseChallenges.length} new challenges (#{activePhase.rangeLabel}) are
+                        currently being forged for{' '}
+                        <span className="font-medium text-zinc-900 dark:text-zinc-200">
+                          {activePhase.codename}
+                        </span>
+                        .
+                      </p>
+
+                      <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => handlePhaseSwitch(1)}
+                          className="shimmer-effect inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 px-4 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
+                        >
+                          <ArrowLeft className="h-3.5 w-3.5" />
+                          <span>Play Phase I ({liveCountByPhase[1] ?? 0} Live)</span>
+                        </button>
+
+                        <a
+                          href={siteConfig.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 rounded-xl border border-black/12 bg-black/[0.03] px-3.5 py-2 font-mono text-xs font-medium text-zinc-700 transition-colors hover:border-[#a6772e]/45 hover:text-zinc-950 dark:border-white/12 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-[#e2b96f]/45 dark:hover:text-[#e2b96f]"
+                        >
+                          <span>Watch Repo</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </>
               )}
 
               <motion.div
                 layout
                 className={`grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 ${
-                  isPreviewOnlyPhase ? 'opacity-80' : ''
+                  isPreviewOnlyPhase ? 'pointer-events-none opacity-65 blur-[3.5px] select-none' : ''
                 }`}
               >
                 {filtered.map((challenge, idx) => (
