@@ -67,22 +67,13 @@ contract BridgeBurnerTest is Test {
         bWbtc.mint(address(router), LOCKED_WBTC);
 
         // Execute one legitimate optimistic cross-chain transfer for alice
-        bytes memory aliceBody = abi.encodePacked(
-            LOCAL_DOMAIN,
-            bytes32(uint256(uint160(address(bWeth)))),
-            uint8(3),
-            bytes32(uint256(uint160(alice))),
-            ALICE_BRIDGE_AMOUNT,
-            router.tokenDetailsHash(address(bWeth))
-        );
-        bytes memory aliceMsg = abi.encodePacked(
-            REMOTE_DOMAIN,
-            REMOTE_ROUTER,
-            uint32(1),
-            LOCAL_DOMAIN,
-            bytes32(uint256(uint160(address(router)))),
-            aliceBody
-        );
+        bytes32 tid = bytes32(uint256(uint160(address(bWeth))));
+        bytes32 aid = bytes32(uint256(uint160(alice)));
+        bytes32 rid = bytes32(uint256(uint160(address(router))));
+        bytes32 dh = router.tokenDetailsHash(address(bWeth));
+
+        bytes memory body = abi.encodePacked(LOCAL_DOMAIN, tid, uint8(3), aid, ALICE_BRIDGE_AMOUNT, dh);
+        bytes memory aliceMsg = abi.encodePacked(REMOTE_DOMAIN, REMOTE_ROUTER, uint32(1), LOCAL_DOMAIN, rid, body);
 
         bytes32 leaf = keccak256(aliceMsg);
         bytes32[4] memory proof;
