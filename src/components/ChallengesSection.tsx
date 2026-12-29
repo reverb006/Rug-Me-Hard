@@ -256,17 +256,21 @@ export function ChallengesSection({
               )}
             </div>
 
-            {/* Challenges Grid (+ Frosted Blur Veil & Clean Coming Soon Card for upcoming named phases) */}
+            {/* Challenges Grid (+ Light Frosted Veil & Scroll-Floating Coming Soon Card) */}
             <div className="relative">
               {isPreviewOnlyPhase && (
                 <>
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-10 rounded-2xl bg-gradient-to-b from-[#fafafa]/20 via-[#fafafa]/45 to-[#fafafa]/85 dark:from-[#09090b]/25 dark:via-[#09090b]/50 dark:to-[#09090b]/90"
+                    className="pointer-events-none absolute inset-0 z-10 rounded-2xl bg-gradient-to-b from-transparent via-[#fafafa]/15 to-[#fafafa]/50 dark:via-[#09090b]/20 dark:to-[#09090b]/55"
                   />
 
-                  <div className="pointer-events-none absolute inset-0 z-20 flex justify-center px-4">
-                    <div className="glass-panel-strong border-beam border-beam-always pointer-events-auto sticky top-[30vh] my-10 h-fit w-full max-w-md rounded-2xl px-7 py-7 text-center shadow-[0_24px_72px_rgba(0,0,0,0.16)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.75)]">
+                  <div className="pointer-events-none absolute inset-0 z-20 flex items-start justify-center px-4 py-8">
+                    <motion.div
+                      animate={{ y: [0, -7, 0] }}
+                      transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                      className="glass-panel-strong border-beam border-beam-always pointer-events-auto sticky top-[32vh] w-full max-w-md rounded-2xl px-7 py-7 text-center shadow-[0_24px_72px_rgba(0,0,0,0.18)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.78)]"
+                    >
                       <div className="inline-flex items-center gap-2 rounded-full border border-[#a6772e]/30 bg-[#e2b96f]/10 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#8a5f1d] uppercase dark:border-[#e2b96f]/30 dark:bg-[#e2b96f]/10 dark:text-[#e2b96f]">
                         <span className="relative flex h-1.5 w-1.5">
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#a6772e] opacity-75 dark:bg-[#e2b96f]" />
@@ -308,7 +312,7 @@ export function ChallengesSection({
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       </div>
-                    </div>
+                    </motion.div>
                   </div>
                 </>
               )}
@@ -316,7 +320,7 @@ export function ChallengesSection({
               <motion.div
                 layout
                 className={`grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 ${
-                  isPreviewOnlyPhase ? 'pointer-events-none opacity-65 blur-[3.5px] select-none' : ''
+                  isPreviewOnlyPhase ? 'pointer-events-none opacity-85 blur-[1px] select-none' : ''
                 }`}
               >
                 {filtered.map((challenge, idx) => (
