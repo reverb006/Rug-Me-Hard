@@ -2,7 +2,7 @@
 
 [![Website](https://img.shields.io/badge/Website-Live-e2b96f.svg)](https://reverb006.github.io/Rug-Me-Hard/)
 [![Foundry](https://img.shields.io/badge/Built%20with-Foundry-FFDB1C.svg)](https://book.getfoundry.sh/)
-[![Challenges](https://img.shields.io/badge/Challenges-14%20%2F%2020%20Live-brightgreen.svg)](#challenges)
+[![Challenges](https://img.shields.io/badge/Challenges-15%20%2F%2020%20Live-brightgreen.svg)](#challenges)
 [![Category](https://img.shields.io/badge/Category-DeFi%20%2F%20Web3%20CTF-red.svg)](#what-youll-face)
 
 > **Drain the vaults. Break the invariants. Rug the protocol before someone else does.**
@@ -32,7 +32,7 @@ Challenges scale progressively in difficulty — from **Easy** warmups to **Hard
 
 ## Challenges
 
-> **14 of 20 challenges live!** Tier 1 (Easy) and Tier 2 (Medium) are complete, and **Tier 3 (Hard)** is almost finished. Star and watch this repo to stay updated as each level goes live.
+> **15 of 20 challenges live!** Tiers 1–3 (Easy, Medium, and Hard) are now complete, and **Tier 4 (Insane)** post-mortem bosses are up next. Star and watch this repo to stay updated as each level goes live.
 
 | # | Challenge | Difficulty | Status |
 | - | --------- | ---------- | ------ |
@@ -50,8 +50,9 @@ Challenges scale progressively in difficulty — from **Easy** warmups to **Hard
 | 12 | [Stale Feed Syndicate](src/12-stale-feed-syndicate/README.md) | Hard | Live |
 | 13 | [Callback Hijack](src/13-callback-hijack/README.md) | Hard | Live |
 | 14 | [Merkle Mirage](src/14-merkle-mirage/README.md) | Hard | Live |
-| 15 | Sandwich Factory | Hard | Coming Soon |
-| 16–20 | *5 more challenges* | Insane | Coming Soon |
+| 15 | [Sandwich Factory](src/15-sandwich-factory/README.md) | Hard | Live |
+| 16 | Infinite Mint Machine | Insane | Coming Soon |
+| 17–20 | *4 more challenges* | Insane | Coming Soon |
 
 ---
 

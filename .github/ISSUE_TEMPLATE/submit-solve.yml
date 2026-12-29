@@ -35,6 +35,7 @@ body:
         - "12 - Stale Feed Syndicate (Hard)"
         - "13 - Callback Hijack (Hard)"
         - "14 - Merkle Mirage (Hard)"
+        - "15 - Sandwich Factory (Hard)"
     validations:
       required: true
 
