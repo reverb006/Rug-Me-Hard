@@ -31,7 +31,7 @@ const ACRONYMS = new Map([
 ]);
 
 function slugToTitle(slug) {
-  const withoutIndex = slug.replace(/^\d{2}-/, '');
+  const withoutIndex = slug.replace(/^\d+-/, '');
   return withoutIndex
     .split('-')
     .map((word) => {
@@ -43,13 +43,14 @@ function slugToTitle(slug) {
 }
 
 function getTierMetadata(num) {
-  if (num <= 5) {
+  const posInPhase = ((num - 1) % 20) + 1;
+  if (posInPhase <= 5) {
     return { difficulty: 'Easy', tierNumber: 1, tierName: 'Warmup Rugs' };
   }
-  if (num <= 10) {
+  if (posInPhase <= 10) {
     return { difficulty: 'Medium', tierNumber: 2, tierName: 'Mid-Curve Meltdowns' };
   }
-  if (num <= 15) {
+  if (posInPhase <= 15) {
     return { difficulty: 'Hard', tierNumber: 3, tierName: 'DeFi Degeneracy' };
   }
   return { difficulty: 'Insane', tierNumber: 4, tierName: 'Real-World Nightmares' };
@@ -142,6 +143,12 @@ function writeSeoArtifacts(manifest) {
   // 3. llms.txt — structured AI-search & LLM index (zero spoilers)
   const liveChallenges = manifest.challenges.filter((c) => c.status === 'live');
   const upcomingCount = manifest.totalCount - liveChallenges.length;
+  const statusLine =
+    upcomingCount > 0
+      ? `${manifest.liveCount} live challenges available now (${upcomingCount} additional ${
+          upcomingCount === 1 ? 'challenge' : 'challenges'
+        } in active rollout)`
+      : `${manifest.liveCount} live challenges available now (Phase I complete — Phases II–V upcoming)`;
 
   const liveLines = liveChallenges.map(
     (c) =>
@@ -164,7 +171,7 @@ function writeSeoArtifacts(manifest) {
     '- **Category:** Web3 Security CTF / DeFi Hacking Wargame / Smart Contract Auditing Practice',
     '- **Stack:** Solidity, Foundry (`forge test`), local EVM execution (zero testnet faucets required)',
     '- **Difficulty:** Progressive (Easy, Medium, Hard, Insane) covering real-world DeFi post-mortem patterns',
-    `- **Status:** ${manifest.liveCount} live challenges available now (${upcomingCount} additional challenges in active rollout)`,
+    `- **Status:** ${statusLine}`,
     '',
     '## Quickstart',
     '',
@@ -189,17 +196,18 @@ function syncChallenges() {
 
   const dirs = fs
     .readdirSync(SRC_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && /^\d{2}-.+/.test(entry.name))
+    .filter((entry) => entry.isDirectory() && /^\d{2,3}-.+/.test(entry.name))
     .map((entry) => entry.name)
     .sort((a, b) => {
-      const numA = parseInt(a.slice(0, 2), 10);
-      const numB = parseInt(b.slice(0, 2), 10);
+      const numA = parseInt(a.split('-')[0], 10);
+      const numB = parseInt(b.split('-')[0], 10);
       return numA - numB;
     });
 
   const challenges = dirs.map((slug) => {
-    const id = slug.slice(0, 2);
+    const id = slug.split('-')[0];
     const number = parseInt(id, 10);
+    const phase = Math.ceil(number / 20);
     const fallbackTitle = slugToTitle(slug);
     const tierMeta = getTierMetadata(number);
 
@@ -216,6 +224,7 @@ function syncChallenges() {
       return {
         id,
         number,
+        phase,
         slug,
         title: fallbackTitle,
         difficulty: tierMeta.difficulty,
@@ -238,6 +247,7 @@ function syncChallenges() {
     return {
       id,
       number,
+      phase,
       slug,
       title: parsed.title,
       difficulty: parsed.difficulty,

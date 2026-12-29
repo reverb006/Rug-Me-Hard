@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import rawManifest from './data/challenges.generated.json';
 import rawLeaderboard from './data/leaderboard.json';
@@ -23,6 +23,7 @@ const manifest = rawManifest as ChallengesManifest;
 const leaderboardData = rawLeaderboard as LeaderboardData;
 
 export function App() {
+  const [activePhaseId, setActivePhaseId] = useState<number>(1);
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
   const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(null);
   const [leaderboardOpen, setLeaderboardOpen] = useState(false);
@@ -36,6 +37,29 @@ export function App() {
     [],
   );
 
+  const liveCountByPhase = useMemo(() => {
+    const map: Record<number, number> = {};
+    for (const c of manifest.challenges) {
+      if (c.status !== 'live') continue;
+      const phase = c.phase ?? Math.ceil(c.number / 20);
+      map[phase] = (map[phase] ?? 0) + 1;
+    }
+    return map;
+  }, []);
+
+  const handleSelectPhase = useCallback((phaseId: number, scrollToArena = false) => {
+    setActivePhaseId(phaseId);
+    setActiveFilter('all');
+    if (scrollToArena) {
+      window.requestAnimationFrame(() => {
+        document.getElementById('challenges')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      });
+    }
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative flex min-h-screen flex-col bg-[#fafafa] text-[#09090b] transition-colors duration-300 dark:bg-[#09090b] dark:text-[#fafafa]">
@@ -48,6 +72,9 @@ export function App() {
           totalCount={manifest.totalCount}
           solvedCount={solvedCount}
           playerCount={leaderboard.totalSolvers}
+          activePhaseId={activePhaseId}
+          liveCountByPhase={liveCountByPhase}
+          onSelectPhase={(phaseId) => handleSelectPhase(phaseId, true)}
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenLeaderboard={() => setLeaderboardOpen(true)}
@@ -60,11 +87,12 @@ export function App() {
 
           <ChallengesSection
             challenges={manifest.challenges}
-            liveCount={manifest.liveCount}
+            activePhaseId={activePhaseId}
+            liveCountByPhase={liveCountByPhase}
+            onSelectPhase={(phaseId) => handleSelectPhase(phaseId, false)}
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
             isSolved={isSolved}
-            solvedCount={solvedCount}
             onSelectChallenge={setSelectedChallenge}
           />
         </main>

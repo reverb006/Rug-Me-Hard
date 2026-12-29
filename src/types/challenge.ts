@@ -2,9 +2,22 @@ export type Difficulty = 'Easy' | 'Medium' | 'Hard' | 'Insane';
 
 export type ChallengeStatus = 'live' | 'coming-soon';
 
+export interface PhaseInfo {
+  id: number;
+  roman: string;
+  codename: string;
+  rangeStart: number;
+  rangeEnd: number;
+  rangeLabel: string;
+  tagline: string;
+  description: string;
+  focusTags: readonly string[];
+}
+
 export interface Challenge {
   id: string;
   number: number;
+  phase: number;
   slug: string;
   title: string;
   difficulty: Difficulty;

@@ -4,12 +4,16 @@ import { Coffee, Github, Moon, Sun, Trophy } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import type { Theme } from '../hooks/useTheme';
 import { BrandMark } from './BrandMark';
+import { PhaseSelector } from './PhaseSelector';
 
 interface NavbarProps {
   liveCount: number;
   totalCount: number;
   solvedCount: number;
   playerCount: number;
+  activePhaseId: number;
+  liveCountByPhase: Record<number, number>;
+  onSelectPhase: (phaseId: number) => void;
   theme: Theme;
   onToggleTheme: () => void;
   onOpenLeaderboard: () => void;
@@ -22,6 +26,9 @@ export function Navbar({
   totalCount,
   solvedCount,
   playerCount,
+  activePhaseId,
+  liveCountByPhase,
+  onSelectPhase,
   theme,
   onToggleTheme,
   onOpenLeaderboard,
@@ -60,28 +67,43 @@ export function Navbar({
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6"
         >
-          {/* Minimal Brand Mark */}
-          <a href="#" className="group inline-flex items-center gap-2.5">
-            <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-black/10 bg-black/[0.03] text-zinc-900 transition-all duration-300 group-hover:scale-105 group-hover:border-[#a6772e]/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-100 dark:group-hover:border-[#e2b96f]/50">
-              <BrandMark className="h-5 w-5" />
-              {/* Playful tiny Santa hat perched on the ETH logo during December */}
-              {isWinterSeason && (
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-2.5 -right-2 h-4.5 w-4.5 rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
-                >
-                  <path d="M4 16 C6 8 13 5 19 8 C15 9 14 12 15 16 Z" fill="#dc2626" />
-                  <rect x="3" y="15" width="13.5" height="3.2" rx="1.6" fill="#fafafa" />
-                  <circle cx="19.5" cy="8.5" r="2.2" fill="#fafafa" />
-                </svg>
-              )}
-            </div>
-            <span className="font-display text-sm font-bold tracking-[0.08em] text-zinc-900 sm:text-base dark:text-zinc-100">
-              RUG ME <span className="text-[#a6772e] dark:text-[#e2b96f]">HARD</span>
-            </span>
-          </a>
+          {/* Minimal Brand Mark + Top Phase Selector */}
+          <div className="flex items-center gap-2.5 sm:gap-3.5">
+            <a href="#" className="group inline-flex items-center gap-2.5">
+              <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-black/10 bg-black/[0.03] text-zinc-900 transition-all duration-300 group-hover:scale-105 group-hover:border-[#a6772e]/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-100 dark:group-hover:border-[#e2b96f]/50">
+                <BrandMark className="h-5 w-5" />
+                {/* Playful tiny Santa hat perched on the ETH logo during December */}
+                {isWinterSeason && (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-2.5 -right-2 h-4.5 w-4.5 rotate-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+                  >
+                    <path d="M4 16 C6 8 13 5 19 8 C15 9 14 12 15 16 Z" fill="#dc2626" />
+                    <rect x="3" y="15" width="13.5" height="3.2" rx="1.6" fill="#fafafa" />
+                    <circle cx="19.5" cy="8.5" r="2.2" fill="#fafafa" />
+                  </svg>
+                )}
+              </div>
+              <span className="hidden font-display text-sm font-bold tracking-[0.08em] text-zinc-900 sm:inline sm:text-base dark:text-zinc-100">
+                RUG ME <span className="text-[#a6772e] dark:text-[#e2b96f]">HARD</span>
+              </span>
+            </a>
+
+            <span
+              aria-hidden="true"
+              className="hidden h-4 w-px bg-black/10 sm:inline-block dark:bg-white/12"
+            />
+
+            <PhaseSelector
+              activePhaseId={activePhaseId}
+              liveCountByPhase={liveCountByPhase}
+              onSelectPhase={onSelectPhase}
+              variant="navbar"
+              align="left"
+            />
+          </div>
 
           {/* Right Status, Theme Toggle & Repo Link */}
           <div className="flex items-center gap-2.5">
