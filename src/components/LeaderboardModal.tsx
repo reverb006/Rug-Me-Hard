@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Crown, ExternalLink, Flame, Trophy, X, Zap } from 'lucide-react';
 import type { Challenge } from '../types/challenge';
 import type { ChallengeRecord, PlayerStanding } from '../types/leaderboard';
+import { DIFFICULTY_BADGE_STYLES } from '../utils/difficulty';
 import {
   FIRST_BLOOD_BONUS,
   GAS_KING_BONUS,
@@ -159,17 +160,25 @@ export function LeaderboardModal({
                       set the baseline Gas King record for others to beat.
                     </p>
 
-                    <div className="mt-5 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
-                      <span className="rounded-md border border-black/[0.08] bg-black/[0.03] px-2.5 py-1 dark:border-white/[0.08] dark:bg-white/[0.04]">
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px]">
+                      <span
+                        className={`rounded-md border px-2.5 py-1 font-medium ${DIFFICULTY_BADGE_STYLES.Easy}`}
+                      >
                         Easy {POINTS_BY_DIFFICULTY.Easy}
                       </span>
-                      <span className="rounded-md border border-black/[0.08] bg-black/[0.03] px-2.5 py-1 dark:border-white/[0.08] dark:bg-white/[0.04]">
+                      <span
+                        className={`rounded-md border px-2.5 py-1 font-medium ${DIFFICULTY_BADGE_STYLES.Medium}`}
+                      >
                         Medium {POINTS_BY_DIFFICULTY.Medium}
                       </span>
-                      <span className="rounded-md border border-black/[0.08] bg-black/[0.03] px-2.5 py-1 dark:border-white/[0.08] dark:bg-white/[0.04]">
+                      <span
+                        className={`rounded-md border px-2.5 py-1 font-medium ${DIFFICULTY_BADGE_STYLES.Hard}`}
+                      >
                         Hard {POINTS_BY_DIFFICULTY.Hard}
                       </span>
-                      <span className="rounded-md border border-black/[0.08] bg-black/[0.03] px-2.5 py-1 dark:border-white/[0.08] dark:bg-white/[0.04]">
+                      <span
+                        className={`rounded-md border px-2.5 py-1 font-medium ${DIFFICULTY_BADGE_STYLES.Insane}`}
+                      >
                         Insane {POINTS_BY_DIFFICULTY.Insane}
                       </span>
                       <span className="rounded-md border border-[#b8893e]/30 bg-[#e2b96f]/10 px-2.5 py-1 text-[#9a6b24] dark:border-[#e2b96f]/25 dark:text-[#e2b96f]">
@@ -273,7 +282,9 @@ export function LeaderboardModal({
                             <span className="font-display text-sm font-semibold text-zinc-900 sm:text-base dark:text-zinc-100">
                               {challenge.title}
                             </span>
-                            <span className="rounded border border-emerald-600/25 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
+                            <span
+                              className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${DIFFICULTY_BADGE_STYLES[challenge.difficulty]}`}
+                            >
                               {challenge.difficulty}
                             </span>
                           </div>

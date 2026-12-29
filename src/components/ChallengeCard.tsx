@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, FileCode2, Lock } from 'lucide-react';
-import type { Challenge, Difficulty } from '../types/challenge';
+import type { Challenge } from '../types/challenge';
+import { DIFFICULTY_BADGE_STYLES } from '../utils/difficulty';
 
 interface ChallengeCardProps {
   challenge: Challenge;
@@ -9,13 +10,6 @@ interface ChallengeCardProps {
   index: number;
   onSelect: (challenge: Challenge) => void;
 }
-
-const DIFFICULTY_STYLES: Record<Difficulty, string> = {
-  Easy: 'text-emerald-700 border-emerald-600/25 bg-emerald-500/[0.08] dark:text-emerald-300 dark:border-emerald-400/20 dark:bg-emerald-400/[0.08]',
-  Medium: 'text-[#9a6b24] border-[#b8893e]/30 bg-[#e2b96f]/[0.14] dark:text-[#e2b96f] dark:border-[#e2b96f]/25 dark:bg-[#e2b96f]/[0.09]',
-  Hard: 'text-amber-800 border-amber-700/30 bg-amber-600/10 dark:text-amber-300 dark:border-amber-400/25 dark:bg-amber-400/[0.08]',
-  Insane: 'text-red-700 border-red-600/30 bg-red-500/10 dark:text-red-300 dark:border-red-400/25 dark:bg-red-400/[0.09]',
-};
 
 const LOCKED_DIFFICULTY_STYLE =
   'text-zinc-500 border-black/10 bg-transparent dark:text-zinc-500 dark:border-white/10 dark:bg-transparent';
@@ -121,7 +115,7 @@ export function ChallengeCard({ challenge, solved, index, onSelect }: ChallengeC
           <div className="flex items-center gap-2">
             <span
               className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
-                isLive ? DIFFICULTY_STYLES[challenge.difficulty] : LOCKED_DIFFICULTY_STYLE
+                isLive ? DIFFICULTY_BADGE_STYLES[challenge.difficulty] : LOCKED_DIFFICULTY_STYLE
               }`}
             >
               {challenge.difficulty}

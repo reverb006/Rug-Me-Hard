@@ -17,6 +17,7 @@ import { getGithubFileUrl, getGithubTreeUrl } from '../config/site';
 import type { Challenge } from '../types/challenge';
 import type { ChallengeRecord } from '../types/leaderboard';
 import { renderInlineMarkdown, renderMarkdownBlock } from '../utils/format';
+import { DIFFICULTY_BADGE_STYLES } from '../utils/difficulty';
 import { getSubmitSolveUrl } from '../utils/leaderboard';
 
 interface ChallengeModalProps {
@@ -96,7 +97,9 @@ export function ChallengeModal({
               <div>
                 <div className="flex items-center gap-2 font-mono text-xs sm:text-sm">
                   <span className="text-zinc-500">#{challenge.id}</span>
-                  <span className="rounded-md border border-emerald-600/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
+                  <span
+                    className={`rounded-md border px-2.5 py-0.5 text-[11px] font-semibold uppercase ${DIFFICULTY_BADGE_STYLES[challenge.difficulty]}`}
+                  >
                     {challenge.difficulty}
                   </span>
                 </div>
