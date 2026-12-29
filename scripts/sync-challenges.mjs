@@ -20,6 +20,7 @@ const REPO_URL = 'https://github.com/reverb006/Rug-Me-Hard';
 const ACRONYMS = new Map([
   ['amm', 'AMM'],
   ['erc', 'ERC'],
+  ['eip', 'EIP'],
   ['dao', 'DAO'],
   ['mev', 'MEV'],
   ['eth', 'ETH'],
@@ -28,9 +29,19 @@ const ACRONYMS = new Map([
   ['defi', 'DeFi'],
   ['nft', 'NFT'],
   ['lp', 'LP'],
+  ['lrt', 'LRT'],
+  ['zk', 'ZK'],
+  ['v4', 'V4'],
+]);
+
+const TITLE_OVERRIDES = new Map([
+  ['02-first-in-last-out', 'First In, Last Out'],
+  ['05-fee-on-transfer-frenzy', 'Fee-On-Transfer Frenzy'],
+  ['26-hook-line-sinker', 'Hook, Line & Sinker'],
 ]);
 
 function slugToTitle(slug) {
+  if (TITLE_OVERRIDES.has(slug)) return TITLE_OVERRIDES.get(slug);
   const withoutIndex = slug.replace(/^\d+-/, '');
   return withoutIndex
     .split('-')

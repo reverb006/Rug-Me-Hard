@@ -11,9 +11,6 @@ interface ChallengeCardProps {
   onSelect: (challenge: Challenge) => void;
 }
 
-const LOCKED_DIFFICULTY_STYLE =
-  'text-zinc-500 border-black/10 bg-transparent dark:text-zinc-500 dark:border-white/10 dark:bg-transparent';
-
 export function ChallengeCard({ challenge, solved, index, onSelect }: ChallengeCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [hovered, setHovered] = useState(false);
@@ -115,8 +112,8 @@ export function ChallengeCard({ challenge, solved, index, onSelect }: ChallengeC
           <div className="flex items-center gap-2">
             <span
               className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
-                isLive ? DIFFICULTY_BADGE_STYLES[challenge.difficulty] : LOCKED_DIFFICULTY_STYLE
-              }`}
+                DIFFICULTY_BADGE_STYLES[challenge.difficulty]
+              } ${isLive ? '' : 'opacity-75'}`}
             >
               {challenge.difficulty}
             </span>

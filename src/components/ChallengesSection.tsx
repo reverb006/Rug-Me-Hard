@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Lock } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import type { Challenge, FilterKey, PhaseInfo } from '../types/challenge';
 import { ChallengeCard } from './ChallengeCard';
@@ -53,6 +53,8 @@ export function ChallengesSection({
     [phaseChallenges],
   );
 
+  const isPreviewOnlyPhase = phaseChallenges.length > 0 && phaseLiveCount === 0;
+
   const phaseSolvedCount = useMemo(
     () => phaseChallenges.filter((c) => c.status === 'live' && isSolved(c.id)).length,
     [phaseChallenges, isSolved],
@@ -68,6 +70,14 @@ export function ChallengesSection({
       Insane: phaseChallenges.filter((c) => c.difficulty === 'Insane').length,
     };
   }, [phaseChallenges, phaseLiveCount]);
+
+  const visibleFilterOptions = useMemo(
+    () =>
+      isPreviewOnlyPhase
+        ? FILTER_OPTIONS.filter((opt) => opt.key !== 'live')
+        : FILTER_OPTIONS,
+    [isPreviewOnlyPhase],
+  );
 
   const filtered = useMemo(() => {
     return phaseChallenges.filter((c) => {
@@ -110,7 +120,7 @@ export function ChallengesSection({
                 {phaseLiveCount} Live
               </span>
             ) : (
-              <span className="text-zinc-400 dark:text-zinc-500">Coming Soon</span>
+              <span className="text-[#a6772e] dark:text-[#e2b96f]">Coming Soon</span>
             )}
           </div>
 
@@ -171,7 +181,7 @@ export function ChallengesSection({
           />
         ) : (
           <motion.div
-            key={`phase-live-${activePhase.id}`}
+            key={`phase-grid-${activePhase.id}`}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -180,7 +190,7 @@ export function ChallengesSection({
             {/* Minimal filter & progress bar */}
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.07] pb-4 dark:border-white/[0.07]">
               <div className="flex flex-wrap items-center gap-1">
-                {FILTER_OPTIONS.map((opt) => {
+                {visibleFilterOptions.map((opt) => {
                   const active = activeFilter === opt.key && !solvedOnly;
                   return (
                     <button
@@ -220,38 +230,73 @@ export function ChallengesSection({
                 })}
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (phaseSolvedCount > 0) setSolvedOnly((v) => !v);
-                }}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition-all ${
-                  solvedOnly
-                    ? 'border-emerald-500/45 bg-emerald-500/12 text-emerald-700 dark:border-emerald-400/45 dark:bg-emerald-400/12 dark:text-emerald-300'
-                    : phaseSolvedCount > 0
-                      ? 'cursor-pointer border-black/10 bg-black/[0.03] text-zinc-700 hover:border-emerald-500/45 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-emerald-400/40 dark:hover:text-white'
-                      : 'cursor-default border-black/[0.07] bg-transparent text-zinc-400 dark:border-white/[0.07] dark:text-zinc-500'
-                }`}
-              >
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>
-                  {phaseSolvedCount} / {phaseLiveCount} solved
-                </span>
-              </button>
+              {isPreviewOnlyPhase ? (
+                <button
+                  type="button"
+                  onClick={() => handlePhaseSwitch(1)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#a6772e]/30 bg-[#e2b96f]/[0.08] px-3 py-1.5 font-mono text-xs font-medium text-[#8a5f1d] transition-colors hover:border-[#a6772e]/55 hover:bg-[#e2b96f]/15 dark:border-[#e2b96f]/30 dark:bg-[#e2b96f]/[0.08] dark:text-[#e2b96f] dark:hover:border-[#e2b96f]/55 dark:hover:bg-[#e2b96f]/15"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>Play Phase I ({liveCountByPhase[1] ?? 0} Live)</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (phaseSolvedCount > 0) setSolvedOnly((v) => !v);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition-all ${
+                    solvedOnly
+                      ? 'border-emerald-500/45 bg-emerald-500/12 text-emerald-700 dark:border-emerald-400/45 dark:bg-emerald-400/12 dark:text-emerald-300'
+                      : phaseSolvedCount > 0
+                        ? 'cursor-pointer border-black/10 bg-black/[0.03] text-zinc-700 hover:border-emerald-500/45 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-emerald-400/40 dark:hover:text-white'
+                        : 'cursor-default border-black/[0.07] bg-transparent text-zinc-400 dark:border-white/[0.07] dark:text-zinc-500'
+                  }`}
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>
+                    {phaseSolvedCount} / {phaseLiveCount} solved
+                  </span>
+                </button>
+              )}
             </div>
 
-            {/* Challenges Grid */}
-            <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((challenge, idx) => (
-                <ChallengeCard
-                  key={challenge.id}
-                  challenge={challenge}
-                  solved={isSolved(challenge.id)}
-                  index={idx}
-                  onSelect={onSelectChallenge}
-                />
-              ))}
-            </motion.div>
+            {/* Challenges Grid (+ Sticky Architectural COMING SOON Watermark for upcoming named phases) */}
+            <div className="relative">
+              {isPreviewOnlyPhase && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20 flex justify-center overflow-x-clip select-none"
+                >
+                  <div className="sticky top-[36vh] flex h-fit flex-col items-center justify-center py-8 text-center">
+                    <span className="font-display text-5xl font-black tracking-[0.22em] text-[#8a5f1d]/[0.16] uppercase -rotate-12 sm:text-7xl md:text-8xl lg:text-9xl dark:text-[#e2b96f]/[0.14]">
+                      COMING SOON
+                    </span>
+                    <div className="-mt-3 inline-flex items-center gap-2 rounded-full border border-[#a6772e]/35 bg-[#fafafa]/85 px-4 py-1.5 font-mono text-[11px] font-semibold tracking-[0.2em] text-[#8a5f1d] uppercase shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-md -rotate-12 sm:-mt-5 dark:border-[#e2b96f]/35 dark:bg-[#09090b]/82 dark:text-[#e2b96f] dark:shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
+                      <Lock className="h-3 w-3" />
+                      <span>Phase {activePhase.roman} · In Development</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <motion.div
+                layout
+                className={`grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 ${
+                  isPreviewOnlyPhase ? 'opacity-80' : ''
+                }`}
+              >
+                {filtered.map((challenge, idx) => (
+                  <ChallengeCard
+                    key={challenge.id}
+                    challenge={challenge}
+                    solved={isSolved(challenge.id)}
+                    index={idx}
+                    onSelect={onSelectChallenge}
+                  />
+                ))}
+              </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
