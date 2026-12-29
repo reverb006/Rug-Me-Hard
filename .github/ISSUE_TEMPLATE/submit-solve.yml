@@ -34,6 +34,7 @@ body:
         - "11 - Bad Debt Buffet (Hard)"
         - "12 - Stale Feed Syndicate (Hard)"
         - "13 - Callback Hijack (Hard)"
+        - "14 - Merkle Mirage (Hard)"
     validations:
       required: true
 
