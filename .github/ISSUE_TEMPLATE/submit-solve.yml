@@ -37,6 +37,7 @@ body:
         - "14 - Merkle Mirage (Hard)"
         - "15 - Sandwich Factory (Hard)"
         - "16 - Infinite Mint Machine (Insane)"
+        - "17 - Bridge Burner (Insane)"
     validations:
       required: true
 
