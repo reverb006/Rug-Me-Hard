@@ -73,22 +73,17 @@ contract BridgeRouter is IBridgeRecipient {
         if (remotes[origin] == bytes32(0) || remotes[origin] != sender) revert UnknownRemoteRouter();
         if (body.length != TRANSFER_BODY_LEN) revert InvalidBodyLength();
 
-        uint32 tokenDomain = uint32(bytes4(body[0:4]));
-        bytes32 tokenId = bytes32(body[4:36]);
-        uint8 actionType = uint8(body[36]);
-        bytes32 toBytes = bytes32(body[37:69]);
-        uint256 amount = uint256(bytes32(body[69:101]));
-        bytes32 detailsHash = bytes32(body[101:133]);
+        if (uint32(bytes4(body[0:4])) != localDomain) revert UnsupportedTokenDomain();
+        if (uint8(body[36]) != ACTION_TRANSFER) revert UnsupportedAction();
 
-        if (tokenDomain != localDomain) revert UnsupportedTokenDomain();
-        if (actionType != ACTION_TRANSFER) revert UnsupportedAction();
-
-        address tokenAddr = address(uint160(uint256(tokenId)));
+        address tokenAddr = address(uint160(uint256(bytes32(body[4:36]))));
         if (!supportedToken[tokenAddr]) revert UnsupportedToken();
-        if (detailsHash != tokenDetailsHash[tokenAddr]) revert InvalidDetailsHash();
+        if (bytes32(body[101:133]) != tokenDetailsHash[tokenAddr]) revert InvalidDetailsHash();
+
+        uint256 amount = uint256(bytes32(body[69:101]));
         if (amount == 0 || amount > maxSingleTransfer[tokenAddr]) revert InvalidTransferAmount();
 
-        address to = address(uint160(uint256(toBytes)));
+        address to = address(uint160(uint256(bytes32(body[37:69]))));
         if (to == address(0)) revert ZeroAddress();
 
         BridgeToken(tokenAddr).transfer(to, amount);

@@ -67,14 +67,13 @@ contract BridgeBurnerTest is Test {
         bWbtc.mint(address(router), LOCKED_WBTC);
 
         // Execute one legitimate optimistic cross-chain transfer for alice
-        bytes32 tid = bytes32(uint256(uint160(address(bWeth))));
-        bytes32 aid = bytes32(uint256(uint160(alice)));
-        bytes32 rid = bytes32(uint256(uint160(address(router))));
-        bytes32 dh = router.tokenDetailsHash(address(bWeth));
+        _executeInitialTransfer(updaterKey);
 
-        bytes memory body = abi.encodePacked(LOCAL_DOMAIN, tid, uint8(3), aid, ALICE_BRIDGE_AMOUNT, dh);
-        bytes memory aliceMsg = abi.encodePacked(REMOTE_DOMAIN, REMOTE_ROUTER, uint32(1), LOCAL_DOMAIN, rid, body);
+        vm.stopPrank();
+    }
 
+    function _executeInitialTransfer(uint256 updaterKey) internal {
+        bytes memory aliceMsg = _encodeTransferMessage(1, address(bWeth), alice, ALICE_BRIDGE_AMOUNT);
         bytes32 leaf = keccak256(aliceMsg);
         bytes32[4] memory proof;
         initialRoot = replica.branchRoot(leaf, proof, 0);
@@ -87,8 +86,20 @@ contract BridgeBurnerTest is Test {
         vm.warp(block.timestamp + OPTIMISTIC_SECONDS + 1);
         replica.prove(leaf, proof, 0);
         replica.process(aliceMsg);
+    }
 
-        vm.stopPrank();
+    function _encodeTransferMessage(uint32 nonce, address token, address to, uint256 amount)
+        internal
+        view
+        returns (bytes memory)
+    {
+        bytes32 tid = bytes32(uint256(uint160(token)));
+        bytes32 toId = bytes32(uint256(uint160(to)));
+        bytes32 rid = bytes32(uint256(uint160(address(router))));
+        bytes32 dh = router.tokenDetailsHash(token);
+
+        bytes memory body = abi.encodePacked(LOCAL_DOMAIN, tid, uint8(3), toId, amount, dh);
+        return abi.encodePacked(REMOTE_DOMAIN, REMOTE_ROUTER, nonce, LOCAL_DOMAIN, rid, body);
     }
 
     // --- Sanity Check ---

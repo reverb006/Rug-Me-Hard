@@ -124,24 +124,19 @@ contract NomadReplica {
         if (!initialized) revert NotInitialized();
         if (message.length < 76) revert InvalidMessageLength();
 
-        uint32 origin = uint32(bytes4(message[0:4]));
-        bytes32 sender = bytes32(message[4:36]);
-        uint32 nonce = uint32(bytes4(message[36:40]));
-        uint32 destination = uint32(bytes4(message[40:44]));
-        bytes32 recipient = bytes32(message[44:76]);
-        bytes calldata body = message[76:];
+        if (uint32(bytes4(message[0:4])) != remoteDomain) revert WrongOriginDomain();
+        if (uint32(bytes4(message[40:44])) != localDomain) revert WrongDestinationDomain();
 
-        if (origin != remoteDomain) revert WrongOriginDomain();
-        if (destination != localDomain) revert WrongDestinationDomain();
-
-        address recipientAddr = address(uint160(uint256(recipient)));
-        if (recipientAddr == address(0)) revert InvalidRecipient();
+        address recipient = address(uint160(uint256(bytes32(message[44:76]))));
+        if (recipient == address(0)) revert InvalidRecipient();
 
         bytes32 msgHash = keccak256(message);
         if (!acceptableRoot(messages[msgHash])) revert UnacceptableRoot();
 
         messages[msgHash] = LEGACY_STATUS_PROCESSED;
-        IBridgeRecipient(recipientAddr).handle(origin, nonce, sender, body);
+        bytes32 sender = bytes32(message[4:36]);
+        uint32 nonce = uint32(bytes4(message[36:40]));
+        IBridgeRecipient(recipient).handle(remoteDomain, nonce, sender, message[76:]);
 
         emit Process(msgHash, true);
         return true;
