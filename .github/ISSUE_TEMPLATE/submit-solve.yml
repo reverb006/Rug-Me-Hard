@@ -36,6 +36,7 @@ body:
         - "13 - Callback Hijack (Hard)"
         - "14 - Merkle Mirage (Hard)"
         - "15 - Sandwich Factory (Hard)"
+        - "16 - Infinite Mint Machine (Insane)"
     validations:
       required: true
 
