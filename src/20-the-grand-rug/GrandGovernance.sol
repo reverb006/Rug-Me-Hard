@@ -44,9 +44,10 @@ contract GrandGovernance {
         if (gov.balanceOf(msg.sender) == 0) revert ZeroWeight();
 
         id = ++proposalCount;
-        proposals[id] = Proposal({
-            target: target, data: data, forVotes: 0, eta: block.timestamp + TIMELOCK_DELAY, executed: false
-        });
+        Proposal storage p = proposals[id];
+        p.target = target;
+        p.data = data;
+        p.eta = block.timestamp + TIMELOCK_DELAY;
 
         emit ProposalCreated(id, msg.sender, target);
     }
