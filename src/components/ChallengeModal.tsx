@@ -245,13 +245,13 @@ export function ChallengeModal({
                   {/* Source contracts branch */}
                   <div>
                     <a
-                      href={getGithubTreeUrl(`src/${challenge.slug}`)}
+                      href={getGithubTreeUrl(`src/${challenge.path || challenge.slug}`)}
                       target="_blank"
                       rel="noreferrer"
                       className="group inline-flex items-center gap-2 font-semibold text-zinc-800 transition-colors hover:text-[#a6772e] dark:text-zinc-200 dark:hover:text-[#e2b96f]"
                     >
                       <FolderOpen className="h-3.5 w-3.5 text-[#a6772e] dark:text-[#e2b96f]" />
-                      <span>src/{challenge.slug}/</span>
+                      <span>src/{challenge.path || challenge.slug}/</span>
                     </a>
                     <div className="mt-1.5 space-y-1 pl-2">
                       {challenge.contracts.map((file, idx) => {
@@ -262,7 +262,7 @@ export function ChallengeModal({
                               {isLast ? '└──' : '├──'}
                             </span>
                             <a
-                              href={getGithubFileUrl(`src/${challenge.slug}/${file}`)}
+                              href={getGithubFileUrl(`src/${challenge.path || challenge.slug}/${file}`)}
                               target="_blank"
                               rel="noreferrer"
                               className="group inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 text-zinc-700 transition-colors hover:bg-[#e2b96f]/12 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-[#e2b96f]/10 dark:hover:text-white"
@@ -281,13 +281,13 @@ export function ChallengeModal({
                   {challenge.tests.length > 0 && (
                     <div className="border-t border-black/[0.06] pt-2.5 dark:border-white/[0.06]">
                       <a
-                        href={getGithubTreeUrl(`test/${challenge.slug}`)}
+                        href={getGithubTreeUrl(`test/${challenge.path || challenge.slug}`)}
                         target="_blank"
                         rel="noreferrer"
                         className="group inline-flex items-center gap-2 font-semibold text-zinc-800 transition-colors hover:text-emerald-700 dark:text-zinc-200 dark:hover:text-emerald-300"
                       >
                         <FolderOpen className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                        <span>test/{challenge.slug}/</span>
+                        <span>test/{challenge.path || challenge.slug}/</span>
                       </a>
                       <div className="mt-1.5 space-y-1 pl-2">
                         {challenge.tests.map((file, idx) => {
@@ -298,7 +298,7 @@ export function ChallengeModal({
                                 {isLast ? '└──' : '├──'}
                               </span>
                               <a
-                                href={getGithubFileUrl(`test/${challenge.slug}/${file}`)}
+                                href={getGithubFileUrl(`test/${challenge.path || challenge.slug}/${file}`)}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="group inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 text-zinc-700 transition-colors hover:bg-emerald-500/10 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-emerald-400/10 dark:hover:text-white"

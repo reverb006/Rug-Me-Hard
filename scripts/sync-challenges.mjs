@@ -163,7 +163,7 @@ function writeSeoArtifacts(manifest) {
 
   const liveLines = liveChallenges.map(
     (c) =>
-      `- [#${c.id} ${c.title}](${REPO_URL}/blob/main/src/${c.slug}/README.md) (${c.difficulty}): ${c.summary}`
+      `- [#${c.id} ${c.title}](${REPO_URL}/blob/main/src/${c.path}/README.md) (${c.difficulty}): ${c.summary}`
   );
 
   const llmsTxt = [
@@ -200,30 +200,56 @@ function writeSeoArtifacts(manifest) {
   fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf8');
 }
 
+function discoverChallengeEntries(srcDir) {
+  const discovered = [];
+  const topEntries = fs.readdirSync(srcDir, { withFileTypes: true }).filter((e) => e.isDirectory());
+
+  for (const entry of topEntries) {
+    const phaseMatch = entry.name.match(/^phase-(\d+)$/i);
+    if (phaseMatch) {
+      const phaseDir = entry.name;
+      const nested = fs
+        .readdirSync(path.join(srcDir, phaseDir), { withFileTypes: true })
+        .filter((child) => child.isDirectory() && /^\d{2,3}-.+/.test(child.name));
+      for (const child of nested) {
+        discovered.push({
+          slug: child.name,
+          relPath: `${phaseDir}/${child.name}`,
+          phaseFromDir: parseInt(phaseMatch[1], 10),
+        });
+      }
+    } else if (/^\d{2,3}-.+/.test(entry.name)) {
+      discovered.push({
+        slug: entry.name,
+        relPath: entry.name,
+        phaseFromDir: null,
+      });
+    }
+  }
+
+  return discovered.sort((a, b) => {
+    const numA = parseInt(a.slug.split('-')[0], 10);
+    const numB = parseInt(b.slug.split('-')[0], 10);
+    return numA - numB;
+  });
+}
+
 function syncChallenges() {
   if (!fs.existsSync(SRC_DIR)) {
     throw new Error(`Expected src directory at ${SRC_DIR}`);
   }
 
-  const dirs = fs
-    .readdirSync(SRC_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && /^\d{2,3}-.+/.test(entry.name))
-    .map((entry) => entry.name)
-    .sort((a, b) => {
-      const numA = parseInt(a.split('-')[0], 10);
-      const numB = parseInt(b.split('-')[0], 10);
-      return numA - numB;
-    });
+  const entries = discoverChallengeEntries(SRC_DIR);
 
-  const challenges = dirs.map((slug) => {
+  const challenges = entries.map(({ slug, relPath, phaseFromDir }) => {
     const id = slug.split('-')[0];
     const number = parseInt(id, 10);
-    const phase = Math.ceil(number / 20);
+    const phase = phaseFromDir ?? Math.ceil(number / 20);
     const fallbackTitle = slugToTitle(slug);
     const tierMeta = getTierMetadata(number);
 
-    const srcChallengeDir = path.join(SRC_DIR, slug);
-    const testChallengeDir = path.join(TEST_DIR, slug);
+    const srcChallengeDir = path.join(SRC_DIR, relPath);
+    const testChallengeDir = path.join(TEST_DIR, relPath);
     const readmePath = path.join(srcChallengeDir, 'README.md');
 
     const contracts = listSolFiles(srcChallengeDir);
@@ -237,6 +263,7 @@ function syncChallenges() {
         number,
         phase,
         slug,
+        path: relPath,
         title: fallbackTitle,
         difficulty: tierMeta.difficulty,
         tierNumber: tierMeta.tierNumber,
@@ -260,6 +287,7 @@ function syncChallenges() {
       number,
       phase,
       slug,
+      path: relPath,
       title: parsed.title,
       difficulty: parsed.difficulty,
       tierNumber: tierMeta.tierNumber,

@@ -19,6 +19,7 @@ export interface Challenge {
   number: number;
   phase: number;
   slug: string;
+  path: string;
   title: string;
   difficulty: Difficulty;
   tierNumber: number;
