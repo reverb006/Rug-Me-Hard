@@ -12,7 +12,7 @@ body:
         **Rules:**
         - Do **not** modify any protocol contract in `src/`, test setup (`setUp()`), or `_verifyRug()` assertions.
         - Act strictly from the `attacker` account inside `executeRug()` (and any helper exploit contracts you deploy).
-        - Run `forge test --match-path test/<challenge>/<Challenge>.t.sol -vv` and record the exact gas printed for `test_rug<Name>()`.
+        - Run `forge test --match-path test/phase-<P>/<challenge>/<Challenge>.t.sol -vv` and record the exact gas printed for `test_rug<Name>()`.
         - Host your exploit in your own public solutions repository or an unlisted GitHub Gist so `main` stays spoiler-free.
 
   - type: dropdown
