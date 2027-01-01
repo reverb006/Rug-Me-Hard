@@ -168,10 +168,9 @@ export const siteConfig = {
       icon: 'x',
     },
     {
-      // Update with your Discord invite or profile link
       label: 'Discord',
       handle: 'Community',
-      href: 'https://github.com/reverb006/Rug-Me-Hard/discussions',
+      href: 'https://discord.gg/5xQFncYNf',
       icon: 'discord',
     },
     {
