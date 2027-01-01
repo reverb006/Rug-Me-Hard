@@ -78,7 +78,6 @@ export function App() {
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenLeaderboard={() => setLeaderboardOpen(true)}
-          onOpenSupport={() => setSupportOpen(true)}
           isWinterSeason={isWinterSeason}
         />
 
