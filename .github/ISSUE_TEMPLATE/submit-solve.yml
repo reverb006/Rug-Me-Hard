@@ -12,8 +12,9 @@ body:
         **Rules:**
         - Do **not** modify any protocol contract in `src/`, test setup (`setUp()`), or `_verifyRug()` assertions.
         - Act strictly from the `attacker` account inside `executeRug()` (and any helper exploit contracts you deploy).
-        - Run `forge test --match-path test/phase-<P>/<challenge>/<Challenge>.t.sol -vv` and record the exact gas printed for `test_rug<Name>()`.
-        - Host your exploit in your own public solutions repository or an unlisted GitHub Gist so `main` stays spoiler-free.
+        - You can claim **Standard Solve**, **First Blood**, and/or **Gas King** all in a single submission.
+        - Open your solved test file (`test/phase-<P>/<challenge>/<Challenge>.t.sol`), copy the entire file (`Ctrl+A` → `Ctrl+C`), and paste it below — no external repo or Gist needed.
+        - Reporting gas is optional unless you are claiming **Gas King** (run `forge test --match-path test/phase-<P>/<challenge>/<Challenge>.t.sol -vv` and copy the exact gas for `test_rug<Name>()`).
 
   - type: dropdown
     id: challenge
@@ -47,8 +48,9 @@ body:
   - type: dropdown
     id: claim
     attributes:
-      label: Claim Type
-      description: What are you submitting this run for?
+      label: Claim Type(s)
+      description: Select all that apply — you can claim 1, 2, or all 3 in a single submission.
+      multiple: true
       options:
         - "Standard Solve (Leaderboard Points)"
         - "First Blood"
@@ -59,18 +61,23 @@ body:
   - type: input
     id: gas
     attributes:
-      label: Reported Gas (from forge test)
-      description: Exact gas printed by Foundry for `test_rug<Name>()` (numbers only, e.g. `84210`).
-      placeholder: "84210"
+      label: Reported Gas (Required only if claiming Gas King)
+      description: Optional for Standard Solve or First Blood — **must be filled if claiming Gas King**. Exact gas printed by Foundry for `test_rug<Name>()` (numbers only, e.g. `84210`).
+      placeholder: "84210 (leave blank if not claiming Gas King)"
     validations:
-      required: true
+      required: false
 
-  - type: input
-    id: proof_url
+  - type: textarea
+    id: exploit_code
     attributes:
-      label: Exploit Proof Link
-      description: Link to your GitHub solutions repository, commit, or unlisted GitHub Gist containing your `executeRug()` and any helper exploit contracts.
-      placeholder: "https://github.com/your-handle/rug-me-hard-solutions"
+      label: Solved Test File (Full Code)
+      description: Open your solved test file (`test/phase-<P>/<challenge>/<Challenge>.t.sol`), press **Ctrl+A → Ctrl+C**, and paste the entire file below (including any helper exploit contracts). GitHub will automatically format it as Solidity.
+      placeholder: |
+        // SPDX-License-Identifier: MIT
+        pragma solidity ^0.8.20;
+
+        // Paste your full solved .t.sol test file here...
+      render: solidity
     validations:
       required: true
 
