@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {SpiralToken} from "../../../src/phase-1/19-stablecoin-death-spiral/SpiralToken.sol";
 import {TwapPool} from "../../../src/phase-1/19-stablecoin-death-spiral/TwapPool.sol";
 import {TwapOracle} from "../../../src/phase-1/19-stablecoin-death-spiral/TwapOracle.sol";

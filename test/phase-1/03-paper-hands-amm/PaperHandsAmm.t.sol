@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {ERC20Token} from "../../../src/phase-1/03-paper-hands-amm/ERC20Token.sol";
 import {PaperSwapPool} from "../../../src/phase-1/03-paper-hands-amm/PaperSwapPool.sol";
 import {FlashLiquidity} from "../../../src/phase-1/03-paper-hands-amm/FlashLiquidity.sol";

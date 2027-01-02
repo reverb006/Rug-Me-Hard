@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {FactoryToken} from "../../../src/phase-1/15-sandwich-factory/FactoryToken.sol";
 import {FlashLender} from "../../../src/phase-1/15-sandwich-factory/FlashLender.sol";
 import {FactoryCLMM} from "../../../src/phase-1/15-sandwich-factory/FactoryCLMM.sol";

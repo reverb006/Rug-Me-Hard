@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {ShadowVault} from "../../../src/phase-1/04-shadow-signer/ShadowVault.sol";
 
 contract ShadowSignerTest is Test {

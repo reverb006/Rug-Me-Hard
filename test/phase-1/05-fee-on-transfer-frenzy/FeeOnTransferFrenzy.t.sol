@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {FrenzyToken} from "../../../src/phase-1/05-fee-on-transfer-frenzy/FrenzyToken.sol";
 import {FlashEthVault} from "../../../src/phase-1/05-fee-on-transfer-frenzy/FlashEthVault.sol";
 import {FrenzySwapPool} from "../../../src/phase-1/05-fee-on-transfer-frenzy/FrenzySwapPool.sol";

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {CurveETH} from "../../../src/phase-1/18-curveball-compiler/CurveETH.sol";
 import {FlashEthLender} from "../../../src/phase-1/18-curveball-compiler/FlashEthLender.sol";
 import {CurveballPool} from "../../../src/phase-1/18-curveball-compiler/CurveballPool.sol";

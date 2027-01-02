@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {RugUSD} from "../../../src/phase-1/02-first-in-last-out/RugUSD.sol";
 import {AlphaYieldVault} from "../../../src/phase-1/02-first-in-last-out/AlphaYieldVault.sol";
 import {InstitutionalDepositor} from "../../../src/phase-1/02-first-in-last-out/InstitutionalDepositor.sol";

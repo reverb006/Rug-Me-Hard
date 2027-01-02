@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {PoltergeistProxy} from "../../../src/phase-1/09-proxy-poltergeist/PoltergeistProxy.sol";
 import {VaultLogicV1} from "../../../src/phase-1/09-proxy-poltergeist/VaultLogicV1.sol";
 

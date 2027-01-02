@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {TipJarVault} from "../../../src/phase-1/01-tip-jar-drain/TipJarVault.sol";
 
 contract TipJarDrainTest is Test {

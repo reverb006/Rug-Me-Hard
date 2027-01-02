@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {GhostETH} from "../../../src/phase-1/07-ghost-liquidity/GhostETH.sol";
 import {GhostPool} from "../../../src/phase-1/07-ghost-liquidity/GhostPool.sol";
 import {GhostLend} from "../../../src/phase-1/07-ghost-liquidity/GhostLend.sol";

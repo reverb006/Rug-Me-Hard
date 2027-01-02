@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {MintToken} from "../../../src/phase-1/16-infinite-mint-machine/MintToken.sol";
 import {FlashLender} from "../../../src/phase-1/16-infinite-mint-machine/FlashLender.sol";
 import {InfiniteLend} from "../../../src/phase-1/16-infinite-mint-machine/InfiniteLend.sol";

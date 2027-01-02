@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {MirageToken} from "../../../src/phase-1/14-merkle-mirage/MirageToken.sol";
 import {MirageDistributor} from "../../../src/phase-1/14-merkle-mirage/MirageDistributor.sol";
 

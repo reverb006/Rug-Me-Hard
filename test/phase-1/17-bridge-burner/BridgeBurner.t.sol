@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {BridgeToken} from "../../../src/phase-1/17-bridge-burner/BridgeToken.sol";
 import {NomadReplica} from "../../../src/phase-1/17-bridge-burner/NomadReplica.sol";
 import {BridgeRouter} from "../../../src/phase-1/17-bridge-burner/BridgeRouter.sol";

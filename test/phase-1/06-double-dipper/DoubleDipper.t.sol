@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {CallbackToken} from "../../../src/phase-1/06-double-dipper/CallbackToken.sol";
 import {StableCoin} from "../../../src/phase-1/06-double-dipper/StableCoin.sol";
 import {DipperVault} from "../../../src/phase-1/06-double-dipper/DipperVault.sol";

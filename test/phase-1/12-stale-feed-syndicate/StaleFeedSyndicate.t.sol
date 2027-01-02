@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {SyndicateToken} from "../../../src/phase-1/12-stale-feed-syndicate/SyndicateToken.sol";
 import {MockAggregatorV3} from "../../../src/phase-1/12-stale-feed-syndicate/MockAggregatorV3.sol";
 import {SyndicateOracle} from "../../../src/phase-1/12-stale-feed-syndicate/SyndicateOracle.sol";

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {CoupToken} from "../../../src/phase-1/08-flash-coup/CoupToken.sol";
 import {GovFlashPool} from "../../../src/phase-1/08-flash-coup/GovFlashPool.sol";
 import {CoupTreasury} from "../../../src/phase-1/08-flash-coup/CoupTreasury.sol";

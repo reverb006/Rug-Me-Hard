@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {RouterToken} from "../../../src/phase-1/13-callback-hijack/RouterToken.sol";
 import {LegitSwapPool} from "../../../src/phase-1/13-callback-hijack/LegitSwapPool.sol";
 import {SwapRouter} from "../../../src/phase-1/13-callback-hijack/SwapRouter.sol";

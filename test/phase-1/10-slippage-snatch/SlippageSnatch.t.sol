@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {SnatchUSD} from "../../../src/phase-1/10-slippage-snatch/SnatchUSD.sol";
 import {FlashSusdPool} from "../../../src/phase-1/10-slippage-snatch/FlashSusdPool.sol";
 import {SnatchMarket} from "../../../src/phase-1/10-slippage-snatch/SnatchMarket.sol";

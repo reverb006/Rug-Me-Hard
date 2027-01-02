@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {BuffetERC20} from "../../../src/phase-1/11-bad-debt-buffet/BuffetERC20.sol";
 import {FlashWethPool} from "../../../src/phase-1/11-bad-debt-buffet/FlashWethPool.sol";
 import {BuffetLend} from "../../../src/phase-1/11-bad-debt-buffet/BuffetLend.sol";
