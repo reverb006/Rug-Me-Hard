@@ -1,6 +1,6 @@
 import type { PhaseInfo } from '../types/challenge';
 
-export type SocialIconName = 'github' | 'repo' | 'x' | 'discord' | 'telegram' | 'globe';
+export type SocialIconName = 'github' | 'repo' | 'x' | 'discord' | 'telegram' | 'linkedin' | 'globe';
 
 export interface SocialLink {
   label: string;
@@ -161,10 +161,9 @@ export const siteConfig = {
       icon: 'repo',
     },
     {
-      // Update with your real X/Twitter handle anytime
       label: 'X / Twitter',
-      handle: '@reverb006',
-      href: 'https://x.com/reverb006',
+      handle: '@_reverb006',
+      href: 'https://x.com/_reverb006',
       icon: 'x',
     },
     {
@@ -174,11 +173,16 @@ export const siteConfig = {
       icon: 'discord',
     },
     {
-      // Update with your Telegram handle or channel link
       label: 'Telegram',
-      handle: 'Security Chat',
-      href: 'https://github.com/reverb006',
+      handle: '@reverb006',
+      href: 'https://t.me/reverb006',
       icon: 'telegram',
+    },
+    {
+      label: 'LinkedIn',
+      handle: 'reverb-web3',
+      href: 'https://www.linkedin.com/in/reverb-web3-5017663a8/',
+      icon: 'linkedin',
     },
   ] satisfies SocialLink[],
 } as const;
